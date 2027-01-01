@@ -1,64 +1,751 @@
 <!doctype html>
-<html lang="en" data-root="" data-cl="2026-10-20:3 2026-10-19:4 2026-10-18:23 2026-10-17:1 2026-10-15:1 2026-10-14:2 2026-10-13:15">
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<title>Home — M&amp;M Quick Codex</title>
-<meta name="description" content="Monsters &amp; Memories quick reference for every class — pick a class and level range">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/mod-chargen.css">
-<link rel="stylesheet" href="assets/mod-halloween.css">
-<script>try{if(localStorage.getItem("mnm-halloween")!=="off")document.documentElement.classList.add("halloween")}catch(e){document.documentElement.classList.add("halloween")}</script>
-<link rel="stylesheet" href="assets/mod-startcity.css">
-<link rel="stylesheet" href="assets/mod-tradesel.css">
-<link rel="stylesheet" href="assets/mod-nav.css">
-<link rel="stylesheet" href="assets/mod-ux.css">
-<script>window.MNM_LOAD=window.MNM_LOAD||(function(){var c={};return function(f){if(c[f])return c[f];var r=document.documentElement.getAttribute("data-root")||"";return c[f]=new Promise(function(ok,no){var s=document.createElement("script");s.src=r+"assets/"+f;s.async=true;s.onload=function(){ok()};s.onerror=function(){delete c[f];s.remove();no(new Error("Could not load "+f))};document.head.appendChild(s)})}})();</script>
-<script>try{var t=localStorage.getItem("mnm-theme");if(!t&&window.matchMedia){if(matchMedia("(prefers-contrast: more)").matches)t="contrast"}if(t==="light"||t==="contrast"){var d=document.documentElement;d.setAttribute("data-theme",t);document.write('<link rel="stylesheet" id="ux-theme-css" href="'+(d.getAttribute("data-root")||"")+"assets/mod-ux-"+t+'.css">')}}catch(e){}</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M&amp;M · Gnome Necromancer 40+ Quick Reference</title>
+<style>
+  :root {
+    --bg: #111318;
+    --surface: #181c24;
+    --surface2: #1f2430;
+    --border: #2c3344;
+    --text: #e6eaf2;
+    --muted: #98a2b3;
+    --accent: #a78bfa;
+    --accent-dim: rgba(167, 139, 250, 0.14);
+    --fact: #38bdf8;
+    --fact-bg: rgba(56, 189, 248, 0.13);
+    --strat: #f59e0b;
+    --strat-bg: rgba(245, 158, 11, 0.14);
+    --ok: #34d399;
+    --warn: #f87171;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  .wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 12px 12px 48px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1b172b 0%, #151923 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    letter-spacing: 0.2px;
+    color: #f3f0ff;
+  }
+  .hero .sub {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin: 0 0 10px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .pill a { color: var(--accent); text-decoration: none; }
+  .pill a:hover { text-decoration: underline; }
+  nav.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(17, 19, 24, 0.94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 0;
+    margin: 0 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  nav.topnav a {
+    font-size: 12px;
+    color: var(--text);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  nav.topnav a:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-controls {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+  }
+  button.btn {
+    background: var(--surface2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+  button.btn:hover { color: var(--text); border-color: var(--accent); }
+  button.btn-reset {
+    color: #fca5a5;
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.08);
+  }
+  button.btn-reset:hover { border-color: var(--warn); color: #fecaca; }
+
+  details.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.section > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface2);
+    border-bottom: 1px solid transparent;
+    font-weight: 600;
+    font-size: 14.5px;
+    user-select: none;
+  }
+  details.section[open] > summary {
+    border-bottom-color: var(--border);
+  }
+  details.section > summary::-webkit-details-marker { display: none; }
+  details.section > summary::before {
+    content: "▸";
+    color: var(--accent);
+    font-size: 13px;
+    transition: transform 0.15s ease;
+  }
+  details.section[open] > summary::before { transform: rotate(90deg); }
+  .sec-title { flex: 1; }
+  .sec-prog {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ok);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .sec-body { padding: 12px 14px; }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 13.5px;
+    color: #ddd6fe;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+  h3:first-child { margin-top: 0; }
+  h4 {
+    margin: 10px 0 4px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  p { margin: 5px 0 8px; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 3px 0; }
+  a { color: #93c5fd; }
+  a:hover { color: #bfdbfe; }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .tag-fact { color: var(--fact); background: var(--fact-bg); border: 1px solid rgba(56,189,248,0.3); }
+  .tag-strat { color: var(--strat); background: var(--strat-bg); border: 1px solid rgba(245,158,11,0.3); }
+  .tag-warn { color: var(--warn); background: rgba(248,113,113,0.14); border: 1px solid rgba(248,113,113,0.3); }
+
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin: 8px 0;
+  }
+  .town-trip {
+    background: rgba(167, 139, 250, 0.06);
+    border: 1px solid rgba(167, 139, 250, 0.32);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin: 8px 0 12px;
+  }
+  .town-trip .tt-head {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: #ddd6fe;
+    margin-bottom: 6px;
+  }
+
+  .checklist {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 8px;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    margin: 2px 0;
+  }
+  .checklist li:hover { background: rgba(255,255,255,0.03); }
+  .checklist input[type="checkbox"] {
+    margin-top: 3px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .checklist label {
+    cursor: pointer;
+    flex: 1;
+    font-size: 13px;
+  }
+  .checklist li.done label {
+    text-decoration: line-through;
+    color: var(--muted);
+    opacity: 0.72;
+  }
+  .muted { color: var(--muted); font-size: 12px; }
+  .price { color: #fde68a; font-size: 12px; font-weight: 600; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 6px 0 10px;
+  }
+  th, td {
+    text-align: left;
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    color: var(--muted);
+    font-weight: 600;
+    background: rgba(255,255,255,0.02);
+  }
+  .gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    font-size: 12px;
+  }
+  @media (max-width: 460px) {
+    .gear-grid { grid-template-columns: 1fr; }
+  }
+  .gear-weak { color: #fca5a5; font-weight: 600; }
+  .sources {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .sec-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+</style>
 </head>
-<body class="sec-home">
-<a class="skip" href="#content">Skip to content</a>
-<header class="top">
-  <div class="topin">
-    <a class="logo" href="index.html"><span class="sig">&#x2735;</span> <span class="lt">M&amp;M Quick Codex</span><span class="ls">Monsters &amp; Memories · Early Access</span></a>
-    <form class="search" onsubmit="return false" role="search"><input id="q" type="search" placeholder="Search spells, zones, items, camps…" autocomplete="off" aria-label="Search"><div id="qres" class="qres" hidden></div></form>
-    <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">&#9776;</button>
-  </div>
-  <nav class="mainnav" aria-label="Main"><a href="index.html" class="on">Home</a><div class="ng"><button type="button" class="ngb" aria-expanded="false" aria-controls="ngm0">Class <span aria-hidden="true">▾</span></button><div class="ngm" id="ngm0" role="group" aria-label="Class"><a href="shaman/index.html">My class</a><a href="classes/index.html">Classes</a><a href="gear/index.html">Gear</a><a href="leveling.html">Leveling</a><a href="farming.html">Farming</a><a href="walkthrough.html">New-character walkthrough</a></div></div><div class="ng"><button type="button" class="ngb" aria-expanded="false" aria-controls="ngm1">World <span aria-hidden="true">▾</span></button><div class="ngm" id="ngm1" role="group" aria-label="World"><a href="dungeons/index.html">Dungeons</a><a href="zones/index.html">Zones</a><a href="mobs.html">Mobs</a><a href="quest-helper.html">Quests</a><a href="faction-guide.html">Factions</a></div></div><div class="ng"><button type="button" class="ngb" aria-expanded="false" aria-controls="ngm2">Database <span aria-hidden="true">▾</span></button><div class="ngm" id="ngm2" role="group" aria-label="Database"><a href="items.html">Items</a><a href="spells.html">Spells</a></div></div><div class="ng"><button type="button" class="ngb" aria-expanded="false" aria-controls="ngm3">Crafting &amp; Economy <span aria-hidden="true">▾</span></button><div class="ngm" id="ngm3" role="group" aria-label="Crafting &amp; Economy"><a href="trades-guide.html">Tradeskills</a><a href="economy.html">Economy</a><a href="market.html">Market</a></div></div><div class="ng"><button type="button" class="ngb" aria-expanded="false" aria-controls="ngm4">News <span aria-hidden="true">▾</span></button><div class="ngm" id="ngm4" role="group" aria-label="News"><a href="news.html">News</a><a href="patches.html">Patches</a><a href="events.html">Events</a><a href="changelog.html">Changelog</a></div></div><div class="ng"><button type="button" class="ngb" aria-expanded="false" aria-controls="ngm5">Tools <span aria-hidden="true">▾</span></button><div class="ngm" id="ngm5" role="group" aria-label="Tools"><a href="planner.html">Planner</a><a href="hotbar.html">Hotbar planner</a><a href="groups.html">Group builder</a><a href="trio.html">Trio plan</a><a href="tools.html">Tools</a></div></div></nav>
-  <div class="rangebar" id="mnm-rangebar"><div class="rangebar-in"><label class="rb-f"><span class="range-lab">Class</span><select id="mnm-class" aria-label="Class"></select></label><label class="rb-f cg-f"><span class="range-lab">Race</span><select id="mnm-race" aria-label="Race"></select></label><label class="rb-f cg-f"><span class="range-lab">Start</span><select id="mnm-city" aria-label="Starting city"></select></label><label class="rb-f"><span class="range-lab">Levels</span><select id="mnm-range" aria-label="Level range"></select></label><div class="rb-f ts-f"><span class="range-lab">Trades</span><details class="ts-dd" id="mnm-ts"><summary id="mnm-ts-sum" aria-label="Tradeskills">Gathering</summary><div class="ts-menu" id="mnm-ts-menu"></div></details></div><a class="range-qi" id="mnm-range-qi" href="index.html#mnm-quickinfo">Quick info</a><input id="mnm-filter" class="pagefilter" type="search" placeholder="Filter this page…" aria-label="Filter this page"><div class="cg-valid" id="cg-valid" aria-live="polite"></div></div></div>
-</header>
-<div class="crumbs"><a href="index.html">Home</a><span class="ver">Content verified: 2026-10-20</span></div>
+<body>
 <div class="wrap">
-  <aside class="left"><div class="box nav"><h3>Classes</h3><ul><li><a href="classes/archer.html">Archer</a></li><li><a href="classes/bard.html">Bard</a></li><li><a href="classes/beastmaster.html">Beastmaster</a></li><li><a href="classes/cleric.html">Cleric</a></li><li><a href="classes/druid.html">Druid</a></li><li><a href="classes/elementalist.html">Elementalist</a></li><li><a href="classes/enchanter.html">Enchanter</a></li><li><a href="classes/fighter.html">Fighter</a></li><li><a href="classes/inquisitor.html">Inquisitor</a></li><li><a href="classes/monk.html">Monk</a></li><li><a href="classes/necromancer.html">Necromancer</a></li><li><a href="classes/paladin.html">Paladin</a></li><li><a href="classes/ranger.html">Ranger</a></li><li><a href="classes/rogue.html">Rogue</a></li><li><a href="classes/shadow-knight.html">Shadow Knight</a></li><li><a href="shaman/index.html">Shaman</a></li><li><a href="classes/spellblade.html">Spellblade</a></li><li><a href="classes/wizard.html">Wizard</a></li></ul></div><div class="box nav"><h3>Reference</h3><ul><li><a href="gear/index.html">Gear by level</a></li><li><a href="zones/index.html">Zones</a></li><li><a href="quests.html">Quests</a></li><li><a href="sources.html">Sources</a></li></ul></div></aside>
-  <main class="main" id="content" tabindex="-1"><h1>Home</h1><div class="hero"><p style="margin:0"><strong>Pick a class and level range</strong> in the bar at the top. Quick info below updates to show that class's spells, the gear to wear, where to level and tips. Your picks are saved in this browser. Built to sit in a narrow window on a second monitor.</p></div>
-<div id="mnm-quickinfo" class="quickinfo" data-mnm-quick="full"><div class="qi-head"><h2 style="margin-top:0">Quick info · Fighter · 11–15</h2><p class="dim">Pick your class and level range in the bar at the top (remembered in this browser).</p></div><div class="qi-sec"><h3>Class at a glance <span class="badge fact">fact</span></h3><table class="kv"><tr><th>Archetype</th><td>Armored Juggernaut</td></tr><tr><th>Roles</th><td>Tank, Melee DPS</td></tr><tr><th>Armor</th><td>All armor types (wiki)</td></tr><tr><th>Weapons</th><td>All weapons (wiki)</td></tr><tr><th>Races (official)</th><td>Deep Dwarf, Deep Elf, Dwarf, Gnome, Goblin, Halfling, Human, Ogre, Troll, Var&#x27;nai, Wood Elf</td></tr><tr><th>Class stat modifier</th><td>+4 STR, +3 STA, +1 AGI.</td></tr><tr><th>Main stat</th><td><span class="badge unc">unverified</span> (wiki has no advice)</td></tr></table><p class="dim"><span class="badge strat">strategy</span> Race picks this guide suggests: Deep Dwarf, Deep Elf, Dwarf, Gnome, Goblin, Halfling, Human, Var&#x27;nai, Wood Elf (large races left out).</p></div><div class="qi-sec"><h3>Spells &amp; abilities 11–15 <span class="badge fact">fact</span></h3><ul class="tight"><li><b>L11 Cross Cut</b> <span class="dim">(Vendor)</span> — Cut through your target with dual weapons, dealing 70% Weapon Ratio Damage plus 5 (L1) to 10 (L21)…</li><li><b>L12 Kneebreaker</b> <span class="dim">(Vendor)</span> — Smash the knees of your target, decreasing their Movement Speed by 50% for 8 seconds. This ability has…</li><li><b>L12 Shield Block I</b> <span class="dim">(Vendor)</span> — Raise your shield in defence, absorbing 70 damage received for 5 seconds.</li><li><b>L13 Frenzy I</b> <span class="dim">(Vendor)</span> — Eviscerate your target with a frenzy of attacks, dealing 80% Weapon Ratio Damage up to five times and…</li><li><b>L14 Disarm</b> <span class="dim">(Vendor)</span> — Disarm your target, temporarily removing their weapon and reducing their Physical Damage dealt by 10% for…</li><li><b>L15 Juggernaut</b> <span class="dim">(Vendor)</span> — Charge at your target like a juggernaut, immobilizing them for 1 second. Additionally your Threat…</li><li><b>L15 Second Wind</b> <span class="dim">(Vendor)</span> — Catch a second wind, restoring 10 (L15) to 50 (L60) Health every 2 seconds for 10 seconds. This ability…</li></ul><p class="src">Wiki <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Fighter">Fighter</a> rev 83274. Wiki levels can lag patches.</p></div><div class="qi-sec"><h3>Gear to equip 11–15 <span class="badge fact">items: fact</span> <span class="badge strat">pick: strategy</span></h3><p class="dim">What to wear per slot when you enter the band, and the upgrade to grab by level 15. Items and sources are from the wiki (quest, vendor, craft or drop — no auction needed). Hover an item for its stats.</p><ul class="tight gearlist"><li><b>Head:</b> <a class="itm q-magic" data-i="Graverobber&#x27;s Hood" href="https://monstersandmemories.miraheze.org/wiki/Graverobber%27s_Hood" target="_blank" rel="noopener">Graverobber&#x27;s Hood</a> <span class="dim">(lvl 10)</span> — Named drop: Ariblast the Wicked (lvl 10) — <a href="zones/tomb-of-the-last-wyrmsbane.html">Tomb of the Last Wyrmsbane</a>, -<br><span class="up">by 15 →</span> <a class="itm q-magic" data-i="Frandrah&#x27;s Helm of the Harvest" href="https://monstersandmemories.miraheze.org/wiki/Frandrah%27s_Helm_of_the_Harvest" target="_blank" rel="noopener">Frandrah&#x27;s Helm of the Harvest</a> <span class="dim">(lvl 15)</span> — Named drop: Forager Frandrah (lvl 15) — <a href="zones/blind-midden.html">Blind Midden</a>, Basement, back entrance. Take a right out of back entrance room, first room on right. Middle of the 2 harvesters in the corner.</li><li><b>Face:</b> <a class="itm q-magic" data-i="Vile Veil of the Villain" href="https://monstersandmemories.miraheze.org/wiki/Vile_Veil_of_the_Villain" target="_blank" rel="noopener">Vile Veil of the Villain</a> <span class="dim">(lvl 7)</span> — Named drop: Sethrine the Unblinking (lvl 7) — <a href="zones/blind-midden.html">Blind Midden</a>, Top floor<br><span class="up">by 15 →</span> <a class="itm q-common" data-i="Pristine Scarab Mask" href="https://monstersandmemories.miraheze.org/wiki/Pristine_Scarab_Mask" target="_blank" rel="noopener">Pristine Scarab Mask</a> <span class="dim">(lvl 13)</span> — Named drop: A pristine beetle (lvl 13), Crypt (Day)</li><li><b>Ear:</b> <a class="itm q-magic" data-i="Wyrmsbane Grandmaster&#x27;s Earring" href="https://monstersandmemories.miraheze.org/wiki/Wyrmsbane_Grandmaster%27s_Earring" target="_blank" rel="noopener">Wyrmsbane Grandmaster&#x27;s Earring</a> <span class="dim">(lvl 10)</span> — Named drop: Grandmaster Gildas (lvl 10) — <a href="zones/tomb-of-the-last-wyrmsbane.html">Tomb of the Last Wyrmsbane</a>, -<br><span class="up">by 15 →</span> <a class="itm q-magic" data-i="Aashir&#x27;s Earring" href="https://monstersandmemories.miraheze.org/wiki/Aashir%27s_Earring" target="_blank" rel="noopener">Aashir&#x27;s Earring</a> <span class="dim">(lvl 15)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Escort_Head_Researcher_Aashir">Escort Head Researcher Aashir</a> (Head Researcher Aashir, <a href="zones/shaded-dunes.html">Shaded Dunes</a>, min lvl 15)</li><li><b>Neck:</b> <a class="itm q-magic" data-i="Attuned Pendant of Anchoring" href="https://monstersandmemories.miraheze.org/wiki/Attuned_Pendant_of_Anchoring" target="_blank" rel="noopener">Attuned Pendant of Anchoring</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Joining_the_Red_Mantles">Joining the Red Mantles</a> (Commander Otieno, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 1)<br><span class="up">by 15 →</span> <a class="itm q-magic" data-i="Platinum Badge of the Living City" href="https://monstersandmemories.miraheze.org/wiki/Platinum_Badge_of_the_Living_City" target="_blank" rel="noopener">Platinum Badge of the Living City</a> <span class="dim">(lvl 15)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Platinum_Badge_of_the_Living_City_Quest">Platinum Badge of the Living City Quest</a> (Lieutenant Jarovik Holt, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 15)</li><li><b>Shoulders:</b> <a class="itm q-magic" data-i="Shadowweb Shoulders" href="https://monstersandmemories.miraheze.org/wiki/Shadowweb_Shoulders" target="_blank" rel="noopener">Shadowweb Shoulders</a> <span class="dim">(lvl 11)</span> — Named drop: a gloom widow matron (lvl 11) — <a href="zones/blacktide-bay.html">Blacktide Bay</a>, -<br><span class="up">by 15 →</span> <a class="itm q-magic" data-i="Emerald-Rim Pauldrons" href="https://monstersandmemories.miraheze.org/wiki/Emerald-Rim_Pauldrons" target="_blank" rel="noopener">Emerald-Rim Pauldrons</a> <span class="dim">(lvl 14)</span> — Named drop: a bejeweled skeleton (lvl 14) — <a href="zones/night-harbor.html">Night Harbor</a>, Crypt (Night)</li><li><b>Back:</b> <a class="itm q-magic" data-i="Red Mantle Cloak" href="https://monstersandmemories.miraheze.org/wiki/Red_Mantle_Cloak" target="_blank" rel="noopener">Red Mantle Cloak</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Joining_the_Red_Mantles">Joining the Red Mantles</a> (Commander Otieno, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 1)</li><li><b>Chest:</b> <a class="itm q-common" data-i="Steel Talons Recruit Breastplate" href="https://monstersandmemories.miraheze.org/wiki/Steel_Talons_Recruit_Breastplate" target="_blank" rel="noopener">Steel Talons Recruit Breastplate</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Fighter_Starter_Quest_(Night_Harbor)">Fighter Starter Quest (Night Harbor)</a> (-, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 1)<br><span class="up">by 15 →</span> <a class="itm q-common" data-i="Cinder Beetle Breastplate" href="https://monstersandmemories.miraheze.org/wiki/Cinder_Beetle_Breastplate" target="_blank" rel="noopener">Cinder Beetle Breastplate</a> <span class="dim">(lvl 14)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Cinder_Beetle_Armor_Quests">Cinder Beetle Armor Quests</a> (Hult Beetlewrangler, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 14)</li><li><b>Wrist:</b> <a class="itm q-magic" data-i="High Keeper&#x27;s Vambrace" href="https://monstersandmemories.miraheze.org/wiki/High_Keeper%27s_Vambrace" target="_blank" rel="noopener">High Keeper&#x27;s Vambrace</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Keeper%27s_Bight">Keeper&#x27;s Bight</a></li><li><b>Hands:</b> <a class="itm q-magic" data-i="Cave Mitts" href="https://monstersandmemories.miraheze.org/wiki/Cave_Mitts" target="_blank" rel="noopener">Cave Mitts</a> <span class="dim">(lvl 10)</span> — Named drop: Bubbles (lvl 10+) — <a href="zones/ailvorith.html">Ail&#x27;Vorith</a>, Oozes around deep gnome researchers<br><span class="up">by 15 →</span> <a class="itm q-magic" data-i="Sepulcher Gauntlets" href="https://monstersandmemories.miraheze.org/wiki/Sepulcher_Gauntlets" target="_blank" rel="noopener">Sepulcher Gauntlets</a> <span class="dim">(lvl 14)</span> — Named drop: a bejeweled skeleton (lvl 14) — <a href="zones/night-harbor.html">Night Harbor</a>, Crypt (Night)</li><li><b>Finger:</b> <a class="itm q-magic" data-i="Ring of the Ashira Protector" href="https://monstersandmemories.miraheze.org/wiki/Ring_of_the_Ashira_Protector" target="_blank" rel="noopener">Ring of the Ashira Protector</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/The_Yowling">The Yowling</a> (an ashira shapeshifter, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 1)</li><li><b>Waist:</b> <a class="itm q-magic" data-i="Pinned Red Sash" href="https://monstersandmemories.miraheze.org/wiki/Pinned_Red_Sash" target="_blank" rel="noopener">Pinned Red Sash</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Joining_the_Red_Mantles">Joining the Red Mantles</a> (Commander Otieno, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 1)</li><li><b>Legs:</b> <a class="itm q-common" data-i="Green Drakeling Scale Pants" href="https://monstersandmemories.miraheze.org/wiki/Green_Drakeling_Scale_Pants" target="_blank" rel="noopener">Green Drakeling Scale Pants</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Green_Drakeling_Scale_Armor_Quests">Green Drakeling Scale Armor Quests</a> (Takalea Scaletender, <a href="zones/faelindral.html">Faelindral</a>, min lvl 1)<br><span class="up">by 15 →</span> <a class="itm q-common" data-i="Cinder Beetle Greaves" href="https://monstersandmemories.miraheze.org/wiki/Cinder_Beetle_Greaves" target="_blank" rel="noopener">Cinder Beetle Greaves</a> <span class="dim">(lvl 14)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Cinder_Beetle_Armor_Quests">Cinder Beetle Armor Quests</a> (Hult Beetlewrangler, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 14)</li><li><b>Feet:</b> <a class="itm q-magic" data-i="Halfling-Made Boots" href="https://monstersandmemories.miraheze.org/wiki/Halfling-Made_Boots" target="_blank" rel="noopener">Halfling-Made Boots</a> <span class="dim">(lvl 1)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Druid_Starter_Quest_(Night_Harbor)">Druid Starter Quest (Night Harbor)</a> (Rolan Talmula, <a href="zones/night-harbor.html">Night Harbor</a>, min lvl 1)<br><span class="up">by 15 →</span> <a class="itm q-magic" data-i="Ritualist&#x27;s Sabatons" href="https://monstersandmemories.miraheze.org/wiki/Ritualist%27s_Sabatons" target="_blank" rel="noopener">Ritualist&#x27;s Sabatons</a> <span class="dim">(lvl 14)</span> — Named drop: a Fellstone ritualist (lvl 14) — <a href="zones/blacktide-bay.html">Blacktide Bay</a>, -</li><li><b>Primary:</b> <a class="itm q-magic" data-i="Staff of Spores" href="https://monstersandmemories.miraheze.org/wiki/Staff_of_Spores" target="_blank" rel="noopener">Staff of Spores</a> <span class="dim">(lvl 5)</span> — Quest: <a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Mushroom_Menace">Mushroom Menace</a> (Sporeweaver Underveil, <a href="zones/evershade-weald.html">Evershade Weald</a>, min lvl &lt;= 5 (mobs to kill much higher: yellow to L12))</li><li><b>Secondary:</b> <a class="itm q-common" data-i="Rusty Steel Tower Shield" href="https://monstersandmemories.miraheze.org/wiki/Rusty_Steel_Tower_Shield" target="_blank" rel="noopener">Rusty Steel Tower Shield</a> <span class="dim">(lvl 7)</span> — Drop: a sand giant raider (lvl ~45) — <a href="zones/vale-of-zintar.html">Vale of Zintar</a>, Fishing Camp</li><li><b>Range:</b> <a class="itm q-magic" data-i="Undigested Underworld Bow" href="https://monstersandmemories.miraheze.org/wiki/Undigested_Underworld_Bow" target="_blank" rel="noopener">Undigested Underworld Bow</a> <span class="dim">(lvl 7)</span> — Named drop: Gorgeous (lvl 7) — <a href="zones/blind-midden.html">Blind Midden</a>, Top floor</li></ul></div><!--sc-route--><div class="qi-sec"><h3>All zones for 11–15 (any start city) <span class="badge fact">fact</span></h3><ul class="tight"><li><a href="zones/blind-midden.html">Blind Midden</a> <span class="dim">(zone lvl ?; 45 listed camps in band)</span></li><li><a href="zones/ailvorith.html">Ail&#x27;Vorith</a> <span class="dim">(zone lvl 1 - 50; 27 listed camps in band)</span></li><li><a href="zones/evershade-weald.html">Evershade Weald</a> <span class="dim">(zone lvl 1 - ??; 20 listed camps in band)</span></li><li><a href="zones/night-harbor.html">Night Harbor</a> <span class="dim">(zone lvl 1 - 50; 20 listed camps in band)</span></li><li><a href="zones/tel-ekir.html">Tel Ekir</a> <span class="dim">(zone lvl 10 - 35; 19 listed camps in band)</span></li><li><a href="zones/blacktide-bay.html">Blacktide Bay</a> <span class="dim">(zone lvl 10 - 30; 12 listed camps in band)</span></li><li><a href="zones/sungreet-strand.html">Sungreet Strand</a> <span class="dim">(zone lvl ?; 11 listed camps in band)</span></li></ul><p class="src">Zones whose wiki mob tables overlap the band. Full camp lists: <a href="leveling.html">Leveling by band</a>.</p></div><div class="qi-sec"><h3>Tips</h3><p><span class="badge fact">fact</span> Official class page — defining traits:</p><ul class="tight"><li>Fights exclusively with melee weapons, utilizing a shield for tanking and dual-wield or two‑handed weapons for damage</li><li>Has a strong toolkit of physical debuffs and preventative counters to incoming damage</li><li>Operates on a shared cooldown pool that forces meaningful choices in each combat cycle, with stances that shift the kit toward offense, defense, or control</li><li>Performs best against melee opponents and gains additional value when defending due to retaliatory mechanics</li><li>Possesses the strongest aggro‑control tools in the roster, enabling unmatched threat generation and stability</li></ul><details><summary>What the devs say is changing</summary><p>The Fighter is being reshaped into a dedicated tank rather than one that also competes on damage. They’ll gain a broader aggro and survival toolkit, more ways to counter incoming damage, and a stronger retaliation suite. Overall damage output comes down in exchange.</p><p><b>More:</b> Taunts and threat-management tools; Tanking problem solvers; Retaliation abilities</p><p><b>Less:</b> Melee DPS, but still competitive</p></details><p><b>Solo:</b> Wiki: most comfortable in a group.</p><p><b>Group:</b> Premier tank: stances, Retaliation/Vengeance (deep dive). Kick &amp; Shield Bash share a cooldown (0.30.2.1).</p><p><span class="badge strat">strategy</span> <b>Duo partners:</b> <a href="classes/cleric.html">Cleric</a>, <a href="shaman/index.html">Shaman</a>, <a href="classes/druid.html">Druid</a> — chosen to cover what Fighter lacks (Tank, Melee DPS).</p><p><a href="classes/fighter.html">Full Fighter guide →</a></p></div></div><div class="ts-guide" data-ts-mount><h2 id="trades-band">Quick info · tradeskills for your level range</h2><p class="dim">Shows the tradeskills picked in the <b>Trades</b> menu (top bar) for your level range. <a href="trades/index.html">All skill-up guides</a>.</p><noscript>Needs JavaScript.</noscript></div>
-<h2 id="latest-news">Latest news</h2>
-<link rel="stylesheet" href="assets/mod-news.css"><ul class="news-list"><li id="news-pn-63-0-30-4-0"><time datetime="2026-10-20">Oct 20, 2026</time> <a class="ext" href="https://account.monstersandmemories.com/community/patch_notes/63" target="_blank" rel="noopener">Patch 0.30.4.0 (Module 1 Patch 14): new guild views</a><br><span class="news-sum">The new guild views are now active, and Sap and Wizard Glyphs no longer cause unintended threat. Also fixes zone loading, character and NPC reloads while moving, and movement desync.</span> <span class="dim">— Official patch notes <span class="news-tag">patch</span> <span class="news-tag">ui</span> <span class="news-tag">combat</span></span></li><li id="news-pn-62-0-30-3-2"><time datetime="2026-10-19">Oct 19, 2026</time> <a class="ext" href="https://account.monstersandmemories.com/community/patch_notes/62" target="_blank" rel="noopener">Patch 0.30.3.2 (Module 1 Patch 13): class and tradeskill changes</a><br><span class="news-sum">Class changes for nine classes, Rich Tin now skills Mining up to Iron, Woodworking caps at 300 at any level, and a Commerce skill-farming exploit is closed. Deep Gnome Bard is coming soon (internal testing) and overcharged scroll refunds go to your bank.</span> <span class="dim">— Official patch notes <span class="news-tag">patch</span> <span class="news-tag">classes</span> <span class="news-tag">tradeskills</span> <span class="news-tag">economy</span></span></li><li id="news-pn-61-0-30-2-9"><time datetime="2026-10-15">Oct 15, 2026</time> <a class="ext" href="https://account.monstersandmemories.com/community/patch_notes/61" target="_blank" rel="noopener">Patch 0.30.2.9 (Module 1 Patch 12)</a><br><span class="news-sum">Rebalanced coin/cash drop across a number of NPC types and fixed certain herbs missing spawning restrictions. Includes a Ranger Recuperate fix for a bug from the patch 0.30.3.2 reversion.</span> <span class="dim">— Official patch notes <span class="news-tag">patch</span> <span class="news-tag">economy</span></span></li><li id="news-pn-59-0-30-2-8"><time datetime="2026-10-11">Oct 11, 2026</time> <a class="ext" href="https://account.monstersandmemories.com/community/patch_notes/59" target="_blank" rel="noopener">Patch 0.30.2.8: Night Harbor reunited</a><br><span class="news-sum">More fixes to economic exploits related to mispriced tradeskill items, and missing house crates brought back. Night Harbor has been reunited into one big zone.</span> <span class="dim">— Official patch notes <span class="news-tag">patch</span> <span class="news-tag">economy</span> <span class="news-tag">housing</span></span></li><li id="news-pn-56-0-30-2-5"><time datetime="2026-10-07">Oct 7, 2026</time> <a class="ext" href="https://account.monstersandmemories.com/community/patch_notes/56" target="_blank" rel="noopener">Patch 0.30.2.5: spell scroll pricing</a><br><span class="news-sum">Spell scroll costs updated for a smoother ramp from levels 1-60 and a lower total cost to buy all. Purchasing Night Harbor East houses from the West realtor should now work.</span> <span class="dim">— Official patch notes <span class="news-tag">patch</span> <span class="news-tag">economy</span> <span class="news-tag">spells</span></span></li></ul><p><a href="news.html">All news (14)</a></p>
-<h2 id="quick-links">Quick links</h2>
-<ul><li><strong>Classes:</strong> <a href="classes/index.html">All 18 classes</a> · <a href="shaman/index.html">Shaman extended guide</a></li><li><strong>Gear:</strong> <a href="gear/index.html">By level and class</a> · <a href="gear/weapons.html">Weapons</a> · <a href="gear/all-class.html">All-class jewelry</a> · <a href="gear/crafted-sets.html">Crafted sets</a></li><li><strong>World:</strong> <a href="zones/index.html">Zones and maps</a> · <a href="leveling.html">Leveling by band</a> · <a href="farming.html">Farming</a> · <a href="economy.html">Economy</a> · <a href="factions.html">Factions</a> · <a href="quests.html">Quests</a> · <a href="tradeskills.html">Tradeskills</a></li></ul>
-<h2 id="what-changed-recently-game-patches">What changed recently (game patches)</h2>
-<ul><li><strong>Oct 20, 0.30.4.0 (Module 1 Patch 14):</strong> the new guild views are live, Sap and Wizard Glyphs no longer cause unintended threat, and fixes for zone loading, reloads while moving and movement desync. <a href="https://account.monstersandmemories.com/community/patch_notes/63" class="ext" target="_blank" rel="noopener">Patch note</a></li><li><strong>Oct 19, 0.30.3.2 (Module 1 Patch 13, released again):</strong> Rich Tin now skills Mining up to Iron, Woodworking caps at 300 at any level, Leatherworking Straps use Canvases, failed recipes return some components. Inquisitor Aura of Resistance +10% threat, Ranger Recuperate out-of-combat only, Bard Thunderous Vocalization 38 → 42. Deep Gnome Bard is coming soon, not yet available. <a href="https://account.monstersandmemories.com/community/patch_notes/62" class="ext" target="_blank" rel="noopener">Patch note</a></li><li><strong>Oct 15, 0.30.2.9 (Patch 12 after reversion):</strong> live servers rolled back from 0.30.3.2. Coin drops across many NPC types are rebalanced, some herb spawn restrictions are fixed, and Ranger Recuperate gets a fix for a bug from that reversion.</li><li><strong>Oct 14, 0.30.3.2 (briefly live, then reverted):</strong> missing house crates restored for good and the scroll overcharge refund lands in your bank. Cleric HP-buff heals no longer scale with Wisdom, Ranger Recuperate is out-of-combat only, and common mobs drop more sellable loot. Woodworking caps at 300 at any level and failed crafts return some materials. Heavy server optimizations were the likely rollback trigger.</li><li><strong>Oct 11, 0.30.2.7 and 0.30.2.8:</strong> fixes for economic exploits with mispriced tradeskill items. Night Harbor is one zone again.</li><li><strong>Oct 7, 0.30.2.5:</strong> spell scrolls are cheaper with a smoother ramp across 1–60. The devs are &quot;looking into giving some coin back&quot; to people who bought scrolls before the cut. Cureberries are now foraged by Druids and Rangers instead of summoned.</li><li><strong>Oct 4, 0.30.2.4:</strong> the devs say all four starting cities give similar income per hour, with Evershade Weald slightly ahead. They also say tradeskills are expensive to start.</li><li><strong>Sep 30, 0.30.2.1 (release):</strong> Shaman Pact of Renewal ranks now come 4 levels earlier (starting at 8) and heal faster. Shaman invisibility no longer ends right after you cast it. Tribal Spirit, Speed of the Pack and Communion of Regeneration can be cast on players outside your group.</li></ul>
-<p>Full list: <a href="changelog.html">Patch &amp; changelog</a>.</p>
-<div class="call hint"><div class="call-t">How to use this site</div><p>Use the <strong>Class</strong> and <strong>Levels</strong> pickers in the top bar (they stay on screen while you scroll). Type in <strong>Filter this page</strong> to hide everything that doesn't match. Press / for site-wide search. Hover a colored item name for its wiki stats. <strong>FACT</strong> = from a cited source. <strong><span class="badge strat">strategy</span></strong> = a recommendation. <strong><span class="badge unc">unverified</span></strong> = not confirmed in a source.</p></div>
-  <section class="sources"><h2 id="sources">Sources for this page</h2><ul><li><a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.com/class-fighter">Official class pages</a></li><li><a class="ext" target="_blank" rel="noopener" href="https://monstersandmemories.miraheze.org/wiki/Classes">Wiki: Classes</a></li><li><a class="ext" target="_blank" rel="noopener" href="https://account.monstersandmemories.com/community/patch_notes">Patch notes (latest 0.30.2.9, Oct 15 2026)</a></li></ul></section>
-  </main>
-  <aside class="right"><div class="box toc"><h3>On this page</h3><ul><li><a href="#latest-news">Latest news</a></li><li><a href="#quick-links">Quick links</a></li><li><a href="#what-changed-recently-game-patches">What changed recently (game patches)</a></li></ul></div><div class="box"><h3>Legend</h3><p><span class="badge unc">unconfirmed</span> / <span class="badge unc">unverified</span> not verified in a source<br><span class="badge fact">fact</span> from a cited source<br><span class="badge strat">strategy</span> a recommendation, not a game fact<br><span class="itm q-magic">Magic item</span> hover for wiki stats</p></div></aside>
+  <header class="hero">
+    <h1>Gnome Necromancer 40+ · Quick Reference</h1>
+    <p class="sub">Monsters &amp; Memories · Tilustra · Solo Pet-Tank · Self-Sufficient (Mining / Tailoring / Leatherworking)</p>
+    <div class="hero-meta">
+      <span class="pill">Planner: <a href="https://monstersandmemories.wiki/character-planner?b=EEdOnbp7" target="_blank" rel="noopener">EEdOnbp7</a></span>
+      <span class="pill">Total Progress: <strong id="global-prog">0 / 0</strong></span>
+      <span class="pill">Updated: 2027-01-01</span>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="Quick jump">
+    <a href="#sec-quick">Quick Ref</a>
+    <a href="#sec-zones">Zones 40–60</a>
+    <a href="#sec-gear">Upgrades</a>
+    <a href="#sec-trades">Tradeskills</a>
+    <a href="#sec-money">Money</a>
+    <a href="#sec-shop">Shopping</a>
+    <a href="#sec-log">Changelog</a>
+    <div class="nav-controls">
+      <button class="btn" id="btn-expand" type="button">Expand all</button>
+      <button class="btn" id="btn-collapse" type="button">Collapse all</button>
+    </div>
+  </nav>
+
+  <!-- 1. QUICK REF -->
+  <details class="section" id="sec-quick" data-section="quick" open>
+    <summary>
+      <span class="sec-title">1. Quick Ref · Necromancer 40+</span>
+    </summary>
+    <div class="sec-body">
+      <h3>Pacts (2-Pact Solo Setup)</h3>
+      <p><span class="tag tag-fact">FACT</span> You can run more than one Pact at once; two Pacts is the comfortable cap because of max Health reservation. <strong>Pact of Eldritch Quickening</strong> (lvl 36, Night Harbor necromancer scribe) reduces max HP by 20% and makes Poison, Corruption, Disease, and Life-draining DoTs tick every 5s instead of 6s (does not speed up pets or direct damage).</p>
+      <p><span class="tag tag-strat">STRATEGY</span> Solo default: run <strong>Pact of Eldritch Quickening + Pact of Deathly Enduring</strong> (keeps pet armored/healthy while DoTs tick faster and Leech Lifeforce heals faster). If a pull goes bad and you take hits, click off <strong>Quickening</strong> first (-20% HP). In dark dungeons where light matters, swap the second Pact to <strong>Coldlight</strong> (-10% HP).</p>
+
+      <h3>Pet Ranks &amp; Reagents (40–60)</h3>
+      <p><span class="tag tag-fact">FACT</span> Pet spells scale every few brackets and require specific reagents:</p>
+      <table>
+        <thead><tr><th>Lvl</th><th>Pet Spell</th><th>Reagent</th><th>Pet Abilities</th></tr></thead>
+        <tbody>
+          <tr><td>40</td><td>Summon Ghoul II</td><td>Ghoul Skin</td><td>Ghoul Tendrils, Provoke</td></tr>
+          <tr><td>44</td><td>Summon Zombie III</td><td>Zombie Skin</td><td>Zombie Drain, Provoke</td></tr>
+          <tr><td>48</td><td>Summon Skeleton IV</td><td>Bone Chips</td><td>Strike, Provoke</td></tr>
+          <tr><td>56</td><td>Summon Ghoul III</td><td>Ghoul Skin</td><td>Ghoul Tendrils, Provoke</td></tr>
+          <tr><td>60</td><td>Summon Zombie IV</td><td>Zombie Skin</td><td>Zombie Drain, Provoke</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Solo Survival, FD Splits &amp; Mount Rules</h3>
+      <ul>
+        <li><span class="tag tag-strat">STRATEGY</span> <strong>Double-pull FD split:</strong> Pull the pair away from spawn, Root one near you, Feign Death (FD), wait for the unrooted mob to reset, stand up and send pet on the rooted single.</li>
+        <li><span class="tag tag-fact">FACT</span> <strong>Mounts:</strong> You can cast Invis on your mount. Mounts do <em>not</em> follow through Gate or Teleport (Evacuate brings them). No riding in towns or dungeons. Melee hits can knock you off.</li>
+        <li><span class="tag tag-strat">STRATEGY</span> When riding, your own Invis is what matters. When leading a mount on follow through a camp, Invis both you and the mount and watch for ledges/ramps where follow can drop.</li>
+      </ul>
+
+      <h3>Spells to Buy (40–60 · Night Harbor Necromancer Scribe)</h3>
+      <p><span class="tag tag-fact">FACT</span> All 40–60 Necromancer spells are listed as Vendor scrolls from <strong>A necromancer scribe</strong> in <strong>Night Harbor</strong> (Concourse of Souls). Individual scroll prices are <em>price unknown</em> on the wiki — check vendor in game.</p>
+      <table>
+        <thead><tr><th>Lvl</th><th>Key Spells</th></tr></thead>
+        <tbody>
+          <tr><td>40</td><td>Arch Unliving Shield (150 HP/30 AC + Soul Tether), Rot Bones II, Vile Deluge, Summon Ghoul II, Spirit Fracture (-7 resists), Reconstruct the Dead, Summon Greater Lifestone, Covenant of Darkness</td></tr>
+          <tr><td>44</td><td>Shed Flesh (16 mana/tick for 20 HP), Rippling Shadows (65% snare DoT), Summon Zombie III, Restrain the Dead III (undead mez), Holy Resistance, Corporeal Embrace</td></tr>
+          <tr><td>48</td><td>Leech Lifeforce IV (80/tick), Life Drain V, Rot Bones III, Viscious Deluge, Summon Skeleton IV (Bone Chips), Dominate the Dead II, Superior Steal Strength</td></tr>
+          <tr><td>52</td><td>Greater Fury of Death (40% pet haste, +15 STR), Reconstruct the Dead II, Writhing Shadows, Mental Surge</td></tr>
+          <tr><td>54</td><td>Life Drain VI (507 DD/heal)</td></tr>
+          <tr><td>56</td><td>Lich (28 mana/tick for 35 HP), Lethal Deluge, Rot Soul, Summon Ghoul III (Ghoul Skin), Summon Exceptional Lifestone</td></tr>
+          <tr><td>60</td><td>Arch Lich (35 mana/tick), Lich Spirit (burst 100 mana/tick), Leech Lifeforce V, Life Drain VII, Seething Shadows, Spirit Shatter, Summon Zombie IV (Zombie Skin), Restrain the Dead IV, Covenant of Shadow</td></tr>
+        </tbody>
+      </table>
+
+      <div class="sources">Sources: <a href="https://monstersandmemories.miraheze.org/wiki/Necromancer" target="_blank" rel="noopener">Miraheze Necromancer</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Scroll:_Arch_Unliving_Shield" target="_blank" rel="noopener">Scroll: Arch Unliving Shield</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Mounts" target="_blank" rel="noopener">Mounts</a> · <a href="https://monstersandmemories.wiki/character-planner?b=EEdOnbp7" target="_blank" rel="noopener">Your Planner (EEdOnbp7)</a></div>
+    </div>
+  </details>
+
+  <!-- 2. LEVELING ZONES 40-60 -->
+  <details class="section" id="sec-zones" data-section="zones" open>
+    <summary>
+      <span class="sec-title">2. Leveling Zones 40–60 &amp; Town Trips</span>
+      <span class="sec-prog" data-prog="zones">0 / 0</span>
+    </summary>
+    <div class="sec-body">
+      <p><span class="tag tag-strat">STRATEGY</span> Brackets are planned around your spell-purchase levels (40, 44, 48, 52/54, 56, 60) so every trip back to town banks coin/loot, restocks reagents/feed, and picks up your new spells in one stop.</p>
+
+      <!-- 40-43 -->
+      <h3>Levels 40–43 · Fallen Pass (Plagueborn Drakes)</h3>
+      <div class="card">
+        <p><span class="tag tag-strat">STRATEGY</span> Check three Plagueborn Drake camps in order: <strong>(1) Stables</strong> (5 drakes, fastest access), <strong>(2) Plateau near Morthkara the Blight</strong> (IVU past Upper Skellies, swim Plague Lake, uphill left path in canyon), <strong>(3) Beyond Rat Tunnel</strong> (usually free; remember this exit for Elder Drakes at 53). Fallback if all taken: <strong>Scarwood Poachers</strong> (light blue by 41, still pays silver).</p>
+        <p><span class="tag tag-fact">FACT</span> <strong>Map:</strong> <a href="https://www.mnmatlas.com/fallen-pass/" target="_blank" rel="noopener">Fallen Pass (MnM Atlas)</a> · <a href="https://www.mnmatlas.com/scarwood/" target="_blank" rel="noopener">Scarwood</a><br>
+        <strong>Nearest Services:</strong> Shady trader (Red Mantle Camp) &amp; Stable in Fallen Pass. Full Bank + Necro Scribe in <a href="https://www.mnmatlas.com/night-harbor/" target="_blank" rel="noopener">Night Harbor</a> (via Shaded Dunes).</p>
+      </div>
+      <div class="town-trip">
+        <div class="tt-head">Town Trip @ Level 40 &amp; Level 44 (Night Harbor)</div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="z-40-spells"><label for="z-40-spells"><strong>Buy Lvl 40 spells</strong> (Night Harbor · A necromancer scribe, price unknown): Arch Unliving Shield, Rot Bones II, Vile Deluge, Summon Ghoul II, Spirit Fracture, Reconstruct the Dead, Summon Greater Lifestone, Covenant of Darkness.</label></li>
+          <li><input type="checkbox" id="z-40-horse"><label for="z-40-horse"><strong>Buy Small Spotted Horse</strong> (<span class="price">7g 50s</span>, Stablemaster) + <strong>Premium Animal Feed</strong> (rider, price unknown).</label></li>
+          <li><input type="checkbox" id="z-40-stein"><label for="z-40-stein"><strong>Optional Lvl 40 Quest — A Sweet Treat:</strong> 16 Royal Jelly (Evershade Weald wasps) + Satchel → <strong>Stein of Baker's Scorn</strong> (+8 INT, Pri/Sec).</label></li>
+          <li><input type="checkbox" id="z-44-spells"><label for="z-44-spells"><strong>Buy Lvl 44 spells</strong> (Night Harbor · A necromancer scribe, price unknown): Shed Flesh, Rippling Shadows, Summon Zombie III, Restrain the Dead III, Holy Resistance, Corporeal Embrace.</label></li>
+          <li><input type="checkbox" id="z-44-restock"><label for="z-44-restock"><strong>Bank &amp; Restock:</strong> Bank coin/loot, restock <strong>Zombie Skin</strong> (for Zombie III) + <strong>Premium Animal Feed</strong>.</label></li>
+        </ul>
+      </div>
+
+      <!-- 44-47 -->
+      <h3>Levels 44–47 · Scarwood (Black Drakes &amp; Treants)</h3>
+      <div class="card">
+        <p><span class="tag tag-strat">STRATEGY</span> <strong>44–45:</strong> Northern mountains — claim a free area and rotate 4–5 Black Drakes solo (expand to 6–7 spawns at 45 as kill speed rises). Silver piles up faster here than earlier camps. <strong>46–47:</strong> Move south to <strong>Treants</strong> if drakes slow down — abundant targets, low competition, no zone change.</p>
+        <p><span class="tag tag-fact">FACT</span> <strong>Map:</strong> <a href="https://www.mnmatlas.com/scarwood/" target="_blank" rel="noopener">Scarwood (MnM Atlas)</a> · <a href="https://www.mnmatlas.com/keepers-bight/" target="_blank" rel="noopener">Keeper's Bight</a><br>
+        <strong>Nearest Services:</strong> Next door in Keeper's Bight — Hanging Garden Inn Treehouse (cook, food/water merchants, stablemaster) and Penshaw Village (boat to Night Harbor). Bank + Necro Scribe in Night Harbor.</p>
+      </div>
+      <div class="town-trip">
+        <div class="tt-head">Town Trip @ Level 48 (Night Harbor)</div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="z-48-spells"><label for="z-48-spells"><strong>Buy Lvl 48 spells</strong> (Night Harbor · A necromancer scribe, price unknown): Leech Lifeforce IV, Life Drain V, Rot Bones III, Viscious Deluge, Summon Skeleton IV, Dominate the Dead II, Superior Steal Strength.</label></li>
+          <li><input type="checkbox" id="z-48-veera"><label for="z-48-veera"><strong>Solo Farm Victualler Veera</strong> (Night Harbor, 45+) for <strong>Phantom Stein</strong> (+6 INT, +15 HP, +10 Mana, Offhand with Baker's Scorn = +14 INT).</label></li>
+          <li><input type="checkbox" id="z-48-restock"><label for="z-48-restock"><strong>Bank &amp; Restock:</strong> Bank coin/loot, stock up on <strong>Bone Chips</strong> (for Summon Skeleton IV!), restock Premium Animal Feed.</label></li>
+        </ul>
+      </div>
+
+      <!-- 48-49 -->
+      <h3>Levels 48–49 · Great Cavern Sea (Rubble Beetles)</h3>
+      <div class="card">
+        <p><span class="tag tag-strat">STRATEGY</span> Take a wizard port (or Underdocks↔Ail'Vorith boat jump) to Djinn Island. Swim to the southeast edge by the large turquoise mushroom and rotate the <strong>4x level 43 Rubble Beetles</strong> (~6-minute respawn). Stay until 50. <em>Passive money jackpot:</em> legs vendor for 5s each (1g per stack of 20; ~3–4g per level from legs alone; keep thoraxes too). Optional 44+ alternative: Zombie Island (higher risk/attention).</p>
+        <p><span class="tag tag-fact">FACT</span> <strong>Map:</strong> <a href="https://www.mnmatlas.com/great-cavern-sea/" target="_blank" rel="noopener">Great Cavern Sea (MnM Atlas)</a><br>
+        <strong>Nearest Services:</strong> Underdocks or Ail'Vorith (via boat / Caves of Irem) for banks &amp; vendors; Necro Scribe in Night Harbor.</p>
+      </div>
+      <div class="town-trip">
+        <div class="tt-head">Town Trip @ Level 50 (Night Harbor / Vale of Zintar Detour)</div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="z-50-bank"><label for="z-50-bank"><strong>Vendor &amp; Bank:</strong> Sell Rubble Beetle legs/thoraxes to NPCs, bank gold, restock Bone Chips &amp; Premium Animal Feed.</label></li>
+          <li><input type="checkbox" id="z-50-hadir"><label for="z-50-hadir"><strong>Optional Lvl 50 Detour — Hadir the Shipbreaker</strong> (Vale of Zintar · Fisher Rock, lvl 46) for <strong>Shipbreaker Soft Wraps</strong> (+6 INT, +8 STA, 14 AC).</label></li>
+        </ul>
+      </div>
+
+      <!-- 50-52 -->
+      <h3>Levels 50–52 · Keeper's Bight (Hill Giant Bandits)</h3>
+      <div class="card">
+        <p><span class="tag tag-strat">STRATEGY</span> Camp the 4 Hill Giant Bandits near the Vale of Zintar border (3 at campfire + 1 roamer). Pull the roamer first, then use <strong>Root + FD split</strong> on the campfire trio. Watch for named <strong>Brukk Goldgut</strong> (~lvl 46–48). Finish all of 52 here, then ding 53 and move.</p>
+        <p><span class="tag tag-fact">FACT</span> <strong>Map:</strong> <a href="https://www.mnmatlas.com/keepers-bight/" target="_blank" rel="noopener">Keeper's Bight (MnM Atlas)</a><br>
+        <strong>Nearest Services:</strong> Shady merchant just north of VoZ zone line; Hanging Garden Inn Treehouse (food/water/stablemaster); Penshaw Village docks → Night Harbor (bank &amp; Necro Scribe).</p>
+      </div>
+      <div class="town-trip">
+        <div class="tt-head">Town Trip @ Level 52–54 (Night Harbor + Sand Giant Beach)</div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="z-52-spells"><label for="z-52-spells"><strong>Buy Lvl 52 spells</strong> (Night Harbor · A necromancer scribe, price unknown): Greater Fury of Death, Reconstruct the Dead II, Writhing Shadows, Mental Surge.</label></li>
+          <li><input type="checkbox" id="z-54-spells"><label for="z-54-spells"><strong>Buy Lvl 54 spell</strong> (Night Harbor · A necromancer scribe, price unknown): Life Drain VI.</label></li>
+          <li><input type="checkbox" id="z-52-maliq"><label for="z-52-maliq"><strong>Optional Lvl 52+ Detour — Maliq</strong> (Fallen Pass beach west of VoZ zone line; FD-split the two lvl 52 placeholders) for <strong>Sand Giant's Napkin</strong> (Back: +5 INT, +5 WIS, +10 HP, 8 AC).</label></li>
+          <li><input type="checkbox" id="z-52-restock"><label for="z-52-restock"><strong>Bank &amp; Restock:</strong> Bank coin/loot, restock Bone Chips &amp; Premium Animal Feed.</label></li>
+        </ul>
+      </div>
+
+      <!-- 53-56 -->
+      <h3>Levels 53–56 · Fallen Pass (Elder Drakes)</h3>
+      <div class="card">
+        <p><span class="tag tag-strat">STRATEGY</span> Go back through Rat Tunnel past the Plagueborn Drakes to the <strong>Elder Drakes</strong>. Camp under the natural stone bridge; start with the 3 closest spawns and pull a 4th as kill speed improves. Keep FD ready for any double pull. Great XP and steady silver. <strong>55+ fallback:</strong> Spiders at Giant Fortress in <a href="https://www.mnmatlas.com/vale-of-zintar/" target="_blank" rel="noopener">Vale of Zintar</a>.</p>
+        <p><span class="tag tag-fact">FACT</span> <strong>Map:</strong> <a href="https://www.mnmatlas.com/fallen-pass/" target="_blank" rel="noopener">Fallen Pass (MnM Atlas)</a><br>
+        <strong>Nearest Services:</strong> Red Mantle Camp shady trader &amp; Fallen Pass stable; Bank + Necro Scribe in Night Harbor.</p>
+      </div>
+      <div class="town-trip">
+        <div class="tt-head">Town Trip @ Level 56 (Night Harbor)</div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="z-56-spells"><label for="z-56-spells"><strong>Buy Lvl 56 spells</strong> (Night Harbor · A necromancer scribe, price unknown): Lich, Lethal Deluge, Rot Soul, Summon Ghoul III, Summon Exceptional Lifestone.</label></li>
+          <li><input type="checkbox" id="z-56-restock"><label for="z-56-restock"><strong>Bank &amp; Restock:</strong> Bank coin/loot, restock <strong>Ghoul Skin</strong> (for Summon Ghoul III!) &amp; Premium Animal Feed.</label></li>
+        </ul>
+      </div>
+
+      <!-- 57-60 -->
+      <h3>Levels 57–60 · Elder Drakes / Giant Fortress / Glinting Hollow</h3>
+      <div class="card">
+        <p><span class="tag tag-strat">STRATEGY</span> Three solo paths to 60: <strong>(A) Pure XP &amp; Silver:</strong> stay at Fallen Pass Elder Drakes until 59, then finish 59→60 on single dark-blue giants at <strong>Giant Fortress (Vale of Zintar)</strong>. <strong>(B) Loot Camp (57+):</strong> complete the <a href="https://monstersandmemories.miraheze.org/wiki/Glinting_Hollow_Key_Quest" target="_blank" rel="noopener">Glinting Hollow Key Quest</a> in Evershade Weald (bring a plain Torch for Floor 4!), clear the 5 floor scales, and camp <strong>Gazer</strong> on Floor 6 (Mushroom Ruins) for a 14-slot bag and drops with zero competition.</p>
+        <p><span class="tag tag-fact">FACT</span> <strong>Maps:</strong> <a href="https://www.mnmatlas.com/vale-of-zintar/" target="_blank" rel="noopener">Vale of Zintar</a> · <a href="https://www.mnmatlas.com/evershade-weald/" target="_blank" rel="noopener">Evershade Weald</a> · <a href="https://www.mnmatlas.com/glinting-hollow/" target="_blank" rel="noopener">Glinting Hollow</a><br>
+        <strong>Nearest Services:</strong> Vale of Zintar (Pyrmos mercenary tower food vendor, Oasis spice merchant); Faelindral (adjacent to Evershade Weald); Bank + Necro Scribe in Night Harbor.</p>
+      </div>
+      <div class="town-trip">
+        <div class="tt-head">Town Trip @ Level 60 (Night Harbor)</div>
+        <ul class="checklist">
+          <li><input type="checkbox" id="z-60-spells"><label for="z-60-spells"><strong>Buy Lvl 60 spells</strong> (Night Harbor · A necromancer scribe, price unknown): Arch Lich, Lich Spirit, Leech Lifeforce V, Life Drain VII, Seething Shadows, Spirit Shatter, Summon Zombie IV, Restrain the Dead IV, Covenant of Shadow.</label></li>
+          <li><input type="checkbox" id="z-60-restock"><label for="z-60-restock"><strong>Bank &amp; Restock:</strong> Bank final loot, stock <strong>Zombie Skin</strong> (for Summon Zombie IV).</label></li>
+        </ul>
+      </div>
+
+      <div class="sec-footer">
+        <span class="muted">Sources: <a href="https://forum.monstersandmemories.com/d/4098-solo-necromancer-leveling-guide-from-level-1-to-60-based-on-my-own-experience" target="_blank" rel="noopener">Forum 1–60 Solo Necro Guide</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Per-Level_Hunting_Guide" target="_blank" rel="noopener">Per-Level Hunting Guide</a> · <a href="https://mnmatlas.com/" target="_blank" rel="noopener">MnM Atlas</a></span>
+        <button class="btn btn-reset" data-reset="zones" type="button">Reset section</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3. GEAR UPGRADES BY ZONE -->
+  <details class="section" id="sec-gear" data-section="gear" open>
+    <summary>
+      <span class="sec-title">3. Gear Upgrades by Zone (40+ · Non-Raid)</span>
+      <span class="sec-prog" data-prog="gear">0 / 0</span>
+    </summary>
+    <div class="sec-body">
+      <h3>Your Current Gear (from Planner <a href="https://monstersandmemories.wiki/character-planner?b=EEdOnbp7" target="_blank" rel="noopener">EEdOnbp7</a>)</h3>
+      <p><span class="tag tag-fact">FACT</span> Jewelry (Ears, Neck, Rings) is already <strong>Inlaid Sapphire Platinum</strong> — keep those. Highlighted in red are your biggest upgrade slots (all raid drops ignored):</p>
+      <div class="card gear-grid">
+        <div><strong>Head:</strong> Tessarus Scorched Hood</div>
+        <div class="gear-weak">Face: Tattered Cloth Veil</div>
+        <div><strong>Chest:</strong> Black and Gold Robe</div>
+        <div><strong>Shoulders:</strong> Acolyte Mantle of Ashes</div>
+        <div class="gear-weak">Back: Tattered Cloth Cape</div>
+        <div class="gear-weak">Waist: Tattered Cloth Belt</div>
+        <div><strong>Wrists:</strong> 2x Ravine Woven Bracer</div>
+        <div><strong>Hands:</strong> Sangrel Fist Wraps</div>
+        <div><strong>Legs:</strong> Matron's Silk Leggings</div>
+        <div><strong>Feet:</strong> Vault Indexer's Boots</div>
+        <div class="gear-weak">Primary: The Measure Stick (2H)</div>
+        <div class="gear-weak">Secondary / Range: Empty</div>
+        <div><strong>Backpack:</strong> Rawhide Backpack (10)</div>
+        <div class="gear-weak">Bags 1–3: 3x Cloth Satchel (8)</div>
+      </div>
+
+      <h3>Immediate Self-Crafted Patch (Tailoring · Any Zone)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="g-craft-veil"><label for="g-craft-veil"><strong>Face — Fine / Enchanted Cloth (or Wool/Cotton) Veil:</strong> Craft with Tailoring to immediately replace Tattered Cloth Veil until a named mask drops.</label></li>
+        <li><input type="checkbox" id="g-craft-belt"><label for="g-craft-belt"><strong>Waist — Fine / Enchanted Cloth (or Wool/Cotton) Belt:</strong> Craft with Tailoring to immediately replace Tattered Cloth Belt.</label></li>
+        <li><input type="checkbox" id="g-craft-cape"><label for="g-craft-cape"><strong>Back — Fine / Enchanted Cloth (or Wool/Cotton) Cape:</strong> Craft with Tailoring to replace Tattered Cloth Cape until Sand Giant's Napkin (52+).</label></li>
+      </ul>
+
+      <h3>Night Harbor &amp; Evershade Weald (40–45+)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="g-nh-baker"><label for="g-nh-baker"><strong>Primary — Stein of Baker's Scorn:</strong> +8 INT, +1 DEX, +5 Fire Res, 8 AC. <em>Source:</em> <strong>A Sweet Treat</strong> quest (16 Royal Jelly from Evershade Weald wasps → Faelindral → Mukhtar Brewery).</label></li>
+        <li><input type="checkbox" id="g-nh-phantom"><label for="g-nh-phantom"><strong>Secondary — Phantom Stein:</strong> +6 INT, +15 HP, +10 Mana, 1 AC. <em>Source:</em> <strong>Victualler Veera</strong> (Night Harbor, soloable 45+). Pair with Baker's Scorn for +14 INT total.</label></li>
+      </ul>
+
+      <h3>Fallen Pass (40–55)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="g-fp-wither"><label for="g-fp-wither"><strong>Pri/Sec (optional) — Withermaker:</strong> 10/21 dagger, +5 STR, +1 STA, Rotwyrm Strike proc. <em>Source:</em> <strong>Morthkara the Blight</strong> (lvl 42 Drake, Fallen Pass).</label></li>
+        <li><input type="checkbox" id="g-fp-saddle"><label for="g-fp-saddle"><strong>Mount Rigging — Workhorse Saddle:</strong> 3 AC, +10 STA, +40 HP (2 saddlebag + 3 satchel slots). <em>Source:</em> <strong>Yvette Gardener</strong> (lvl 51 Skeleton Named, Lower Saman — <em>drop, not a vendor</em>).</label></li>
+        <li><input type="checkbox" id="g-fp-silkhem"><label for="g-fp-silkhem"><strong>Legs — Silkhem Vestments:</strong> 20 AC, +6 INT, +2 STA, +3 CHA, +10 Mana. <em>Source:</em> <strong>Blightcaller Harun</strong> (Upper Saman).</label></li>
+        <li><input type="checkbox" id="g-fp-charm"><label for="g-fp-charm"><strong>Range (filler) — Vengeful Merchant's Charm:</strong> 2 AC, +6 STR, +1 STA, +5 AGI, +4 DEX. <em>Source:</em> <strong>Blightcaller Harun</strong> (Upper Saman).</label></li>
+        <li><input type="checkbox" id="g-fp-napkin"><label for="g-fp-napkin"><strong>Back — Sand Giant's Napkin:</strong> +5 INT, +5 WIS, +10 HP, 8 AC. <em>Source:</em> <strong>Maliq</strong> (beach west of Vale of Zintar zone line; FD-split the two lvl 52 placeholders).</label></li>
+        <li><input type="checkbox" id="g-fp-pounce"><label for="g-fp-pounce"><strong>Range / Belt — Pounce Bag:</strong> +55 HP, +20 Mana (NEC usable). <em>Source:</em> <strong>Alaric Bromm</strong> (lvl 55 Skeleton Named, Lower Saman Stables).</label></li>
+      </ul>
+
+      <h3>Great Cavern Sea (47–51)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="g-gcs-cap"><label for="g-gcs-cap"><strong>Head — Dhurazzim's Silk Cap:</strong> 16 AC, +7 INT, +3 STA, +5 HP, +10 Mana. <em>Source:</em> <strong>Dhurazzim</strong> (lvl ~51 Elemental Named, Djinn Island near Wizard Spire).</label></li>
+      </ul>
+
+      <h3>Vale of Zintar (50+)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="g-voz-wraps"><label for="g-voz-wraps"><strong>Hands — Shipbreaker Soft Wraps:</strong> +6 INT, +8 STA, 14 AC (replaces Sangrel Fist Wraps). <em>Source:</em> <strong>Hadir the Shipbreaker</strong> (lvl 46 Giant Named, Fisher Rock).</label></li>
+      </ul>
+
+      <h3>Glinting Hollow (57+)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="g-gh-gazer"><label for="g-gh-gazer"><strong>Bag &amp; Drops — Gazer (Floor 6, Mushroom Ruins):</strong> lvl 47 Evil Eye; drops 14-slot bag (per solo necro guide), Trinket of the Eye, and Inquisitive Pendant. Requires Glinting Hollow Key Quest + 5 floor scales.</label></li>
+      </ul>
+
+      <div class="sec-footer">
+        <span class="muted">Sources: <a href="https://monstersandmemories.wiki/character-planner?b=EEdOnbp7" target="_blank" rel="noopener">Planner EEdOnbp7</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Fallen_Pass" target="_blank" rel="noopener">Fallen Pass</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Vale_of_Zintar" target="_blank" rel="noopener">Vale of Zintar</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Great_Cavern_Sea" target="_blank" rel="noopener">Great Cavern Sea</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Glinting_Hollow" target="_blank" rel="noopener">Glinting Hollow</a></span>
+        <button class="btn btn-reset" data-reset="gear" type="button">Reset section</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- 4. TRADESKILLS -->
+  <details class="section" id="sec-trades" data-section="trades" open>
+    <summary>
+      <span class="sec-title">4. Tradeskills (Mining · Tailoring · Leatherworking)</span>
+      <span class="sec-prog" data-prog="trades">0 / 0</span>
+    </summary>
+    <div class="sec-body">
+      <p><span class="tag tag-strat">STRATEGY</span> No Blacksmithing needed. All three skills feed your self-sufficiency: <strong>Mining</strong> = passive vendor gold while traveling 40+ zones; <strong>Tailoring</strong> = cloth satchels, starter slot upgrades, and padding for Leatherworking; <strong>Leatherworking</strong> = bank-slot Backpacks (10–13 slots) and mount Saddlebags (14–18 slots).</p>
+
+      <h3>Mining (Pure Gathering · Passive Vendor Gold)</h3>
+      <p><span class="tag tag-fact">FACT</span> Trainer: <strong>Miner Falmud</strong> (Night Harbor · Sojourner's Camp). Buy a <strong>Mining Pick</strong> from the miner next to him — that same vendor buys all excess ores, stones, and gems.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="t-min-1"><label for="t-min-1"><strong>Skill 1–50/65 · Copper &amp; Rich Copper Veins:</strong> Night Harbor (West/North Gate), Shaded Dunes cliffs, Evershade Weald, Keeper's Bight.</label></li>
+        <li><input type="checkbox" id="t-min-2"><label for="t-min-2"><strong>Skill 35–90 · Limestone &amp; Rich Limestone (45+):</strong> Fallen Pass cliffs, Shaded Dunes, Scarwood.</label></li>
+        <li><input type="checkbox" id="t-min-3"><label for="t-min-3"><strong>Skill 85–160 · Tin (85–150) &amp; Silver (110–160):</strong> Scarwood, Vale of Zintar, Sungreet Strand, Ail'Vorith exile caves.</label></li>
+        <li><input type="checkbox" id="t-min-4"><label for="t-min-4"><strong>Skill 150–225+ · Iron (150–225) &amp; Gold (185–225+):</strong> Fallen Pass, Glass Flats, Shallow Shoals.</label></li>
+        <li><input type="checkbox" id="t-min-5"><label for="t-min-5"><strong>Skill 225–290+ · Coal (225–290) &amp; Platinum (250+):</strong> Fallen Pass, Scarwood (SW Hill Giant cave), Vale of Zintar (bat cave), Glass Flats (NE).</label></li>
+      </ul>
+
+      <h3>Tailoring (Satchels · Cloth Padding · Tattered→Patched)</h3>
+      <p><span class="tag tag-fact">FACT</span> Trainer: <strong>Noura the Tailor</strong> (Night Harbor · Night Market). Buy a <strong>Tailoring Kit</strong> (up to 6 items) and <strong>Seam Ripper</strong> (breaks dropped cloth &amp; leather armor into light scraps). Recipes with 7+ items require a stationary <strong>Loom</strong>.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="t-tai-1"><label for="t-tai-1"><strong>Skill 1–35 (Cloth):</strong> Combine Cloth Scraps → Bolt of Cloth (triv 5, 6 scraps) &amp; Cloth Padding (triv 5, 2 scraps) → Cloth Pouch (triv 25) &amp; Cloth Satchel (triv 35, Loom: 6 Bolts + 2 Rough Thread).</label></li>
+        <li><input type="checkbox" id="t-tai-2"><label for="t-tai-2"><strong>Skill 35–110 (Wool):</strong> Scrap dropped wool gear → Bolt of Wool &amp; Wool Padding (triv 80; feeds LW Hide Armor) → Wool Pouch (triv 100) → <strong>Wool Satchel</strong> (triv 110, 9 slots, Loom: 6 Bolts + 2 Light Thread).</label></li>
+        <li><input type="checkbox" id="t-tai-3"><label for="t-tai-3"><strong>Skill 110–190 (Cotton):</strong> Bolt of Cotton &amp; Cotton Padding (unlocks 105, triv 155; feeds LW Leather Armor) → Cotton Pouch (triv 180) → Cotton Satchel (triv 190, Loom: 6 Bolts + 2 Light Thread).</label></li>
+        <li><input type="checkbox" id="t-tai-4"><label for="t-tai-4"><strong>Skill 190–260+ (Linen):</strong> Bolt of Linen &amp; Linen Padding (unlocks 181, triv 230; feeds LW Padded Leather Armor) → Linen Pouch (triv 250) → <strong>Linen Satchel</strong> (triv 260, 11 slots, Loom: 6 Bolts + 2 Light Thread).</label></li>
+      </ul>
+
+      <h3>Leatherworking (Bank Backpacks · Mount Saddlebags)</h3>
+      <p><span class="tag tag-fact">FACT</span> Trainer: <strong>Leatherworker Haiat</strong> (Night Harbor · The Tannery). Buy a <strong>Leatherworking Kit</strong>; use a stationary <strong>Leatherworking Station</strong> for 7+ item combines. <span class="tag tag-warn">NOTE</span> <strong>Saddlebags CANNOT be used as bank bags</strong> — craft <strong>Backpacks</strong> for bank slots.</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="t-lw-1"><label for="t-lw-1"><strong>Skill 1–65 (Rawhide):</strong> Rawhide Canvas (triv 5, 6x Rawhide Scraps) → Rawhide Armor (with Cloth Padding) → <strong>Rawhide Backpack</strong> (triv 65, 10 slots, LARGE: 7x Rawhide Canvas + 3x Rough Thread).</label></li>
+        <li><input type="checkbox" id="t-lw-2"><label for="t-lw-2"><strong>Skill 65–130 (Hide):</strong> Hide Canvas (triv 80, 6x Hide Scraps) → <strong>Hide Saddlebag</strong> (triv 120, 14 slots, mount-only: 6x Hide Canvas + 4x Light Thread) → <strong>Hide Backpack</strong> (triv 130, 11 slots, LARGE: 7x Hide Canvas + 3x Light Thread).</label></li>
+        <li><input type="checkbox" id="t-lw-3"><label for="t-lw-3"><strong>Skill 130–205 (Leather):</strong> Leather Canvas (triv 155, 6x Leather Scraps) → <strong>Leather Saddlebag</strong> (triv 195, 16 slots: 6x Leather Canvas + 4x Heavy Thread) → <strong>Leather Backpack</strong> (triv 205, 12 slots, LARGE: 7x Leather Canvas + 3x Heavy Thread).</label></li>
+        <li><input type="checkbox" id="t-lw-4"><label for="t-lw-4"><strong>Skill 205–275+ (Padded Leather):</strong> Padded Leather Canvas (triv 230, 6x Padded Leather Scraps) → <strong>Padded Leather Saddlebag</strong> (triv 265, 18 slots: 6x Padded Canvas + 4x Satin Thread) → <strong>Padded Leather Backpack</strong> (triv 275, 13 slots, LARGE: 7x Padded Canvas + 3x Satin Thread).</label></li>
+      </ul>
+
+      <div class="sec-footer">
+        <span class="muted">Sources: <a href="https://monstersandmemories.miraheze.org/wiki/Skill_Mining" target="_blank" rel="noopener">Skill Mining</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Skill_Tailoring" target="_blank" rel="noopener">Skill Tailoring</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Skill_Leatherworking" target="_blank" rel="noopener">Skill Leatherworking</a></span>
+        <button class="btn btn-reset" data-reset="trades" type="button">Reset section</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- 5. PASSIVE MONEY MAKING -->
+  <details class="section" id="sec-money" data-section="money" open>
+    <summary>
+      <span class="sec-title">5. Money Making (Passive · No Trade Chat)</span>
+    </summary>
+    <div class="sec-body">
+      <ul>
+        <li><span class="tag tag-fact">FACT</span> <strong>Rubble Beetle Legs (47–49, Great Cavern Sea):</strong> Vendor for <strong>5s each</strong> (1g per stack of 20). Solo necro players report ~3–4 stacks (3–4g) per level from legs alone, plus thoraxes.</li>
+        <li><span class="tag tag-strat">STRATEGY</span> <strong>Drake Silver Circuits:</strong> Scarwood Black Drakes (42–45) and Fallen Pass Elder Drakes (53–59) drop steady raw silver and vendorable loot with zero trade chat.</li>
+        <li><span class="tag tag-fact">FACT</span> <strong>Mining Dump to NPC:</strong> Mine Limestone, Tin, Silver, Iron, Gold, Coal, and Platinum veins along your 40+ routes (Fallen Pass, Scarwood, Vale of Zintar) and sell excess raw ores, stones, and gems straight to the miner vendor next to Miner Falmud in Night Harbor.</li>
+        <li><span class="tag tag-fact">FACT</span> <strong>Tattered → Patched Vendor Flip:</strong> Combining dropped Tattered Cloth, Rawhide, or Hide armor with 1–2 scraps in your portable kit produces Patched armor, which sells to NPC vendors for noticeably more than Tattered. Use a <strong>Seam Ripper</strong> on heavy spares in the field to consolidate into light scraps and extend camp trips.</li>
+        <li><span class="tag tag-strat">STRATEGY</span> <strong>Optional Windfalls (only if you feel like listing):</strong> Krev Thistlehook (Scarwood Poachers) and Brukk Goldgut (Keeper's Bight Hill Giants) drop items other players pay gold for.</li>
+      </ul>
+      <div class="sources">Sources: <a href="https://forum.monstersandmemories.com/d/4098-solo-necromancer-leveling-guide-from-level-1-to-60-based-on-my-own-experience" target="_blank" rel="noopener">Solo Necro 1–60 Guide</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Skill_Mining" target="_blank" rel="noopener">Skill Mining</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Skill_Tailoring" target="_blank" rel="noopener">Skill Tailoring</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Skill_Leatherworking" target="_blank" rel="noopener">Skill Leatherworking</a></div>
+    </div>
+  </details>
+
+  <!-- 6. SHOPPING LISTS -->
+  <details class="section" id="sec-shop" data-section="shop" open>
+    <summary>
+      <span class="sec-title">6. Shopping Lists (Checkable)</span>
+      <span class="sec-prog" data-prog="shop">0 / 0</span>
+    </summary>
+    <div class="sec-body">
+      <h3>A. Bags &amp; Bank-Slot Backpacks</h3>
+      <p><span class="tag tag-fact">FACT</span> <strong>Saddlebags cannot go in bank slots.</strong> Replace bank bags with craftable <strong>Backpacks</strong> (all Max Size LARGE) or player-made <strong>Fine Wood Bank Crates</strong> (15 slots, Max Size EXTRA LARGE, Carpentry — price unknown).</p>
+      <ul class="checklist">
+        <li><input type="checkbox" id="s-bag-bp1"><label for="s-bag-bp1"><strong>Bank Slot 1 Backpack:</strong> Craft Rawhide (10-slot, LW 65) → Hide (11-slot, LW 130) → Leather (12-slot, LW 205) → Padded Leather (13-slot, LW 275).</label></li>
+        <li><input type="checkbox" id="s-bag-bp2"><label for="s-bag-bp2"><strong>Bank Slot 2 Backpack:</strong> Same LW Backpack tier (7x Canvas + 3x Thread at LW Station).</label></li>
+        <li><input type="checkbox" id="s-bag-bp3"><label for="s-bag-bp3"><strong>Bank Slot 3 Backpack:</strong> Same LW Backpack tier.</label></li>
+        <li><input type="checkbox" id="s-bag-bp4"><label for="s-bag-bp4"><strong>Bank Slot 4 Backpack:</strong> Same LW Backpack tier.</label></li>
+        <li><input type="checkbox" id="s-bag-bp5"><label for="s-bag-bp5"><strong>Bank Slot 5 Backpack:</strong> Same LW Backpack tier.</label></li>
+        <li><input type="checkbox" id="s-bag-bp6"><label for="s-bag-bp6"><strong>Bank Slot 6 Backpack:</strong> Same LW Backpack tier.</label></li>
+        <li><input type="checkbox" id="s-bag-bp7"><label for="s-bag-bp7"><strong>Bank Slot 7 Backpack:</strong> Same LW Backpack tier.</label></li>
+        <li><input type="checkbox" id="s-bag-bp8"><label for="s-bag-bp8"><strong>Bank Slot 8 Backpack:</strong> Same LW Backpack tier (or Fine Wood Bank Crate, 15 slots, price unknown).</label></li>
+        <li><input type="checkbox" id="s-bag-main"><label for="s-bag-main"><strong>Main Equipped Backpack:</strong> Upgrade your Rawhide Backpack (10) → Hide (11) → Leather (12) → Padded Leather (13) or Gazer's 14-slot bag at 57+.</label></li>
+        <li><input type="checkbox" id="s-bag-sat"><label for="s-bag-sat"><strong>Inventory Bag Slots 1–3:</strong> Upgrade 3x Cloth Satchel (8 slots) → <strong>Wool Satchel</strong> (9 slots, Tailoring 110) → <strong>Linen Satchel</strong> (11 slots, Tailoring 260).</label></li>
+      </ul>
+
+      <h3>B. Mount Setup (Gnome · Level 40)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="s-mnt-horse"><label for="s-mnt-horse"><strong>Small Spotted Horse</strong> — <span class="price">7g 50s</span> from Stablemaster (starts lvl 40; Swiftness 5, Grace 5, Discipline 6).</label></li>
+        <li><input type="checkbox" id="s-mnt-feed"><label for="s-mnt-feed"><strong>Premium Animal Feed</strong> — Rider at stables (<em>price unknown</em>; foraged veggies like wild carrots work as backup).</label></li>
+        <li><input type="checkbox" id="s-mnt-saddle"><label for="s-mnt-saddle"><strong>Rideable Saddle</strong> — Farm <strong>Workhorse Saddle</strong> from lvl 51 <strong>Yvette Gardener</strong> (Fallen Pass Lower Saman — <em>named drop, not a vendor</em>), OR craft Light/Heavy Hide Saddle (LW 115, needs Bronze Stirrups from Blacksmith/trade, price unknown), OR buy player-crafted saddle in Night Harbor (price unknown).</label></li>
+        <li><input type="checkbox" id="s-mnt-sb1"><label for="s-mnt-sb1"><strong>Mount Saddlebag #1</strong> — Craft <strong>Hide Saddlebag</strong> (14 slots, LW 120: 6x Hide Canvas + 4x Light Thread); later Leather (16) or Padded Leather (18).</label></li>
+        <li><input type="checkbox" id="s-mnt-sb2"><label for="s-mnt-sb2"><strong>Mount Saddlebag #2</strong> — Craft second Hide / Leather / Padded Leather Saddlebag.</label></li>
+        <li><input type="checkbox" id="s-mnt-shoes"><label for="s-mnt-shoes"><strong>Iron Horseshoes (optional)</strong> — <span class="price">8s 6c</span> from Night Harbor blacksmith (+1 Grace, +1 Discipline). <em>Skip Barding &amp; Basic Pack Rigging (donkey-only).</em></label></li>
+      </ul>
+
+      <h3>C. Reagents, Kits &amp; Storage</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="s-rea-ghoul"><label for="s-rea-ghoul"><strong>Ghoul Skin</strong> (for Summon Ghoul II @ 40 &amp; III @ 56) — reagent vendor / drops (<em>price unknown</em>).</label></li>
+        <li><input type="checkbox" id="s-rea-zombie"><label for="s-rea-zombie"><strong>Zombie Skin</strong> (for Summon Zombie III @ 44 &amp; IV @ 60) — reagent vendor / drops (<em>price unknown</em>).</label></li>
+        <li><input type="checkbox" id="s-rea-bones"><label for="s-rea-bones"><strong>Bone Chips</strong> (for Summon Skeleton IV @ 48) — skeleton drops / reagent vendor (<em>price unknown</em>).</label></li>
+        <li><input type="checkbox" id="s-rea-torch"><label for="s-rea-torch"><strong>Plain Torch (1x)</strong> — keep banked for Glinting Hollow Floor 4 braziers (needed even with Infravision).</label></li>
+        <li><input type="checkbox" id="s-kit-tools"><label for="s-kit-tools"><strong>Tradeskill Tools</strong> — Mining Pick (Night Harbor miner), Tailoring Kit + Seam Ripper (Master Tailor Sansha), Leatherworking Kit (Tannery vendor); Rough / Light / Heavy / Satin Thread as needed (<em>prices unknown</em>).</label></li>
+        <li><input type="checkbox" id="s-store-inn"><label for="s-store-inn"><strong>Optional Overflow Storage — Inn Room</strong> — Night Harbor (players report ~1s–7s/week, <em>wiki price unknown</em>); holds up to 2 storage boxes. Skip renting a House for now (bare-bones in EA).</label></li>
+      </ul>
+
+      <div class="sec-footer">
+        <span class="muted">Sources: <a href="https://monstersandmemories.miraheze.org/wiki/Mounts" target="_blank" rel="noopener">Mounts</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Workhorse_Saddle" target="_blank" rel="noopener">Workhorse Saddle</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Category:Bags_%26_Containers" target="_blank" rel="noopener">Bags &amp; Containers</a> · <a href="https://monstersandmemories.miraheze.org/wiki/Fine_Wood_Bank_Crate" target="_blank" rel="noopener">Fine Wood Bank Crate</a></span>
+        <button class="btn btn-reset" data-reset="shop" type="button">Reset section</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- 7. CHANGELOG -->
+  <details class="section" id="sec-log" data-section="log">
+    <summary>
+      <span class="sec-title">7. Changelog</span>
+    </summary>
+    <div class="sec-body">
+      <ul>
+        <li><strong>2027-01-01:</strong> Wiped old M&amp;M Quick Codex pages (archived to Git branch <code>backup-2027-01-01-old-codex</code>) and published this new interactive Level 40+ Gnome Necromancer quick-reference site for narrow side-monitor use. Added live planner gear review (<code>EEdOnbp7</code>), town-trip leveling brackets 40–60 with <code>mnmatlas.com</code> links, non-raid zone upgrades, self-sufficient Mining/Tailoring/Leatherworking paths, passive money tips, and checkable shopping lists with <code>localStorage</code> persistence. Corrected Workhorse Saddle source (lvl 51 named drop Yvette Gardener in Fallen Pass, not a vendor).</li>
+      </ul>
+      <div class="sources">Repo: <a href="https://github.com/shaftdb/mnm-guide" target="_blank" rel="noopener">shaftdb/mnm-guide</a> · Backup branch: <code>backup-2027-01-01-old-codex</code></div>
+    </div>
+  </details>
 </div>
-<footer class="foot">Community quick reference · built 2026-10-20 · Facts from the <a href="https://monstersandmemories.miraheze.org/" target="_blank" rel="noopener">M&amp;M Wiki</a> (CC BY-SA 4.0) and <a href="https://monstersandmemories.com/" target="_blank" rel="noopener">monstersandmemories.com</a>. Not affiliated with the Monsters &amp; Memories developers. · <a href="sources.html">Sources</a><div class="foot-credit">Made together by Brewologist &amp; Grok Bot</div></footer>
-<div id="tip" class="tip" hidden></div>
-<script src="assets/range-data.js"></script><script src="assets/quick-data.js"></script>
-<script>window.MNM_CREF={"Archer": {"overview": "/classref/archer/index.html", "spells": "/classref/archer/spells.html", "leveling": "/classref/archer/leveling.html", "gear": "/gear/archer.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Bard": {"overview": "/classref/bard/index.html", "spells": "/classref/bard/spells.html", "leveling": "/classref/bard/leveling.html", "gear": "/gear/bard.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Beastmaster": {"overview": "/classref/beastmaster/index.html", "spells": "/classref/beastmaster/spells.html", "leveling": "/classref/beastmaster/leveling.html", "gear": "/gear/beastmaster.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Cleric": {"overview": "/classref/cleric/index.html", "spells": "/classref/cleric/spells.html", "leveling": "/classref/cleric/leveling.html", "gear": "/gear/cleric.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Druid": {"overview": "/classref/druid/index.html", "spells": "/classref/druid/spells.html", "leveling": "/classref/druid/leveling.html", "gear": "/gear/druid.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Elementalist": {"overview": "/classref/elementalist/index.html", "spells": "/classref/elementalist/spells.html", "leveling": "/classref/elementalist/leveling.html", "gear": "/gear/elementalist.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Enchanter": {"overview": "/classref/enchanter/index.html", "spells": "/classref/enchanter/spells.html", "leveling": "/classref/enchanter/leveling.html", "gear": "/gear/enchanter.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Fighter": {"overview": "/classref/fighter/index.html", "spells": "/classref/fighter/spells.html", "leveling": "/classref/fighter/leveling.html", "gear": "/gear/fighter.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Inquisitor": {"overview": "/classref/inquisitor/index.html", "spells": "/classref/inquisitor/spells.html", "leveling": "/classref/inquisitor/leveling.html", "gear": "/gear/inquisitor.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Monk": {"overview": "/classref/monk/index.html", "spells": "/classref/monk/spells.html", "leveling": "/classref/monk/leveling.html", "gear": "/gear/monk.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Necromancer": {"overview": "/classref/necromancer/index.html", "spells": "/classref/necromancer/spells.html", "leveling": "/classref/necromancer/leveling.html", "gear": "/gear/necromancer.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Paladin": {"overview": "/classref/paladin/index.html", "spells": "/classref/paladin/spells.html", "leveling": "/classref/paladin/leveling.html", "gear": "/gear/paladin.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Ranger": {"overview": "/classref/ranger/index.html", "spells": "/classref/ranger/spells.html", "leveling": "/classref/ranger/leveling.html", "gear": "/gear/ranger.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Rogue": {"overview": "/classref/rogue/index.html", "spells": "/classref/rogue/spells.html", "leveling": "/classref/rogue/leveling.html", "gear": "/gear/rogue.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Shadow Knight": {"overview": "/classref/shadow-knight/index.html", "spells": "/classref/shadow-knight/spells.html", "leveling": "/classref/shadow-knight/leveling.html", "gear": "/gear/shadow-knight.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Shaman": {"overview": "/shaman/index.html", "spells": "/shaman/spells.html", "leveling": "/shaman/leveling.html", "gear": "/gear/shaman.html", "quickinfo": "/shaman/quickinfo.html"}, "Spellblade": {"overview": "/classref/spellblade/index.html", "spells": "/classref/spellblade/spells.html", "leveling": "/classref/spellblade/leveling.html", "gear": "/gear/spellblade.html", "quickinfo": "/index.html#mnm-quickinfo"}, "Wizard": {"overview": "/classref/wizard/index.html", "spells": "/classref/wizard/spells.html", "leveling": "/classref/wizard/leveling.html", "gear": "/gear/wizard.html", "quickinfo": "/index.html#mnm-quickinfo"}};</script>
-<script src="assets/site.js"></script>
-<script src="assets/mod-nav.js"></script>
-<script src="assets/trade-data.js" defer></script>
-<script src="assets/mod-tradesel.js" defer></script>
-<script src="assets/mod-classgear.js"></script>
-<script src="assets/chargen-data.js"></script>
-<script src="assets/mod-chargen.js"></script>
-<script src="assets/mod-startcity.js"></script>
-<script src="assets/mod-halloween.js"></script>
-<script src="assets/mod-ux.js"></script>
+
+<script>
+(function () {
+  const STORAGE_KEY = "mnm_necro40_checks_v1";
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { saved = {}; }
+
+  const boxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+  }
+
+  function updateProgress() {
+    const sections = document.querySelectorAll("details.section[data-section]");
+    let totalAll = 0, doneAll = 0;
+    sections.forEach(sec => {
+      const name = sec.getAttribute("data-section");
+      const secBoxes = sec.querySelectorAll('.checklist input[type="checkbox"]');
+      if (!secBoxes.length) return;
+      let done = 0;
+      secBoxes.forEach(b => { if (b.checked) done++; });
+      totalAll += secBoxes.length;
+      doneAll += done;
+      const badge = sec.querySelector('[data-prog="' + name + '"]');
+      if (badge) badge.textContent = done + " / " + secBoxes.length;
+    });
+    const gp = document.getElementById("global-prog");
+    if (gp) gp.textContent = doneAll + " / " + totalAll;
+  }
+
+  boxes.forEach(box => {
+    if (saved[box.id]) {
+      box.checked = true;
+      box.closest("li").classList.add("done");
+    }
+    box.addEventListener("change", () => {
+      saved[box.id] = box.checked;
+      box.closest("li").classList.toggle("done", box.checked);
+      saveState();
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll("button[data-reset]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const secName = btn.getAttribute("data-reset");
+      const sec = document.querySelector('details.section[data-section="' + secName + '"]');
+      if (!sec) return;
+      sec.querySelectorAll('.checklist input[type="checkbox"]').forEach(box => {
+        box.checked = false;
+        box.closest("li").classList.remove("done");
+        delete saved[box.id];
+      });
+      saveState();
+      updateProgress();
+    });
+  });
+
+  const allDetails = () => document.querySelectorAll("details.section");
+  document.getElementById("btn-expand").addEventListener("click", () => {
+    allDetails().forEach(d => d.open = true);
+  });
+  document.getElementById("btn-collapse").addEventListener("click", () => {
+    allDetails().forEach(d => d.open = false);
+  });
+
+  updateProgress();
+})();
+</script>
 </body>
 </html>
