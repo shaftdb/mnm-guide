@@ -294,6 +294,21 @@
     padding-top: 8px;
     border-top: 1px dashed var(--border);
   }
+  .lo-levels { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .lo-levels .btn { font-size: 12.5px; padding: 5px 10px; color: var(--text); }
+  .lo-levels .btn[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent); color: #f3f0ff; font-weight: 600; }
+  .lo-table { table-layout: fixed; font-size: 12.5px; }
+  .lo-table th:first-child { width: 38px; }
+  .lo-table th:nth-child(2) { width: auto; }
+  .lo-table th:last-child { width: 34%; }
+  .lo-table td { padding: 4px 5px; overflow-wrap: anywhere; }
+  .lo-table td:last-child { color: var(--muted); }
+  .lo-table .lo-cantrip { background: var(--accent-dim); }
+  .lo-sub { margin: 8px 0; }
+  .lo-sub > summary { cursor: pointer; color: #ddd6fe; font-weight: 600; }
+  .lo-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6px; }
+  .lo-checks label { overflow-wrap: anywhere; }
+  @media (max-width: 400px) { .lo-checks { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -310,6 +325,7 @@
 
   <nav class="topnav" aria-label="Quick jump">
     <a href="#sec-quick">Quick Ref</a>
+    <a href="#sec-loadouts">Spell Loadouts</a>
     <a href="#sec-zones">Zones 40–60</a>
     <a href="#sec-gear">Upgrades</a>
     <a href="#sec-trades">Tradeskills</a>
@@ -382,10 +398,569 @@
     </div>
   </details>
 
-  <!-- 2. LEVELING ZONES 40-60 -->
+  <!-- 2. SPELL LOADOUTS -->
+  <details class="section" id="sec-loadouts" data-section="loadouts" open>
+    <summary>
+      <span class="sec-title">2. Spell Loadouts</span>
+      <span class="sec-prog" data-prog="loadouts">0 / 0</span>
+    </summary>
+    <div class="sec-body">
+      <h3>Spell Slots &amp; Cantrips</h3>
+      <ul>
+        <li><span class="tag tag-fact">FACT</span> <strong>10 memorized spell slots.</strong> From <a href="https://forum.monstersandmemories.com/d/3798-cantrips-not-very-usable/24" target="_blank" rel="noopener">forum cantrip discussion, posts #24–26</a> (December 2026): the game has 10 spell gems. Two posted high-level Necromancer bars, listed below, also contain ten spells each. Cantrips are chosen from your memorized spells and do not add extra slots. With Unholy Bulwark and Feign Death cantripped, <strong>8 slots remain</strong>.</li>
+        <li><span class="tag tag-fact">FACT</span> <strong>Cantrips keep memorized spells after death.</strong> True casters get the first at level 4 and more as they level. Memorize the spell and click the orange number beside it; blue means it is a cantrip (<a href="https://account2.monstersandmemories.com/community/faqs/59" target="_blank" rel="noopener">Official cantrip FAQ</a>). Keep these two on the bar when switching loadouts. If you remove a cantrip, it no longer protects that spell (<a href="https://www.reddit.com/r/MonstersAndMemories/comments/1y174w6/cantrips/" target="_blank" rel="noopener">Reddit: Cantrips?</a>); check that both numbers are still blue after changing bars.</li>
+        <li><span class="tag tag-fact">FACT</span> Another Necromancer also cantrips Feign Death and Unholy Bulwark (<a href="https://forum.monstersandmemories.com/d/3798-cantrips-not-very-usable" target="_blank" rel="noopener">forum cantrip discussion (Dec 2026)</a>, post #29). In the same forum discussion (post #2), a level 59 caster mentioned having four cantrips. I found no reliable list of the levels for later cantrip slots.</li>
+      </ul>
+
+      <details class="lo-sub">
+        <summary>What higher-level Necromancers posted</summary>
+        <ul>
+          <li><span class="tag tag-fact">FACT</span> From <a href="https://www.reddit.com/r/MonstersAndMemories/comments/1ywxdzm/" target="_blank" rel="noopener">Reddit: solo Necromancer 1–60 (Jinki, Dec 2026)</a>: Shadows, Rot, Deluge, Grasp of the Dead, Feign Death, Unholy Bulwark, Lifestone, pet heal, Lich line, and an optional Steal Strength (especially for named mobs). That player swaps only the tenth slot to cast buffs. They run Pact of Deathly Enduring with Pact of Vampirism and treat Eldritch Quickening as optional; these loadouts use your chosen two Pacts instead.</li>
+          <li><span class="tag tag-fact">FACT</span> From <a href="https://forum.monstersandmemories.com/d/2844-pact-maxhp-debuff-is-riciduliously-bad-design/21" target="_blank" rel="noopener">forum PvP discussion, post #21</a>, a level 55 Necromancer on a PvP server: Strength or resist debuff, poison DoT, disease DoT, snare DoT, root, pet heal, fear/lull/mez, plus Gate, Feign Death and Unholy Bulwark as cantrips.</li>
+          <li><span class="tag tag-fact">FACT</span> From <a href="https://forum.monstersandmemories.com/d/313-loadout-for-solo-adventuring" target="_blank" rel="noopener">forum post "Loadout for Solo adventuring"</a>, an August 2026 post that mentions level 60 spells: Bulwark, Feign Death and Gate as a core kit, then snare, highest poison and disease DoTs, leech DoT, direct life tap, root or pet heal, and lich spells swapped in as needed.</li>
+        </ul>
+      </details>
+
+      <p><span class="tag tag-strat">STRATEGY</span> Pick your level bracket below. Bold spells are new since the previous bracket. Slot numbers are only a suggestion; keep your own positions if you like. These lists use the highest rank available on <a href="https://monstersandmemories.miraheze.org/wiki/Necromancer" target="_blank" rel="noopener">Miraheze Necromancer</a>; you can keep an older rank, such as a cheaper snare, if you want to save mana.</p>
+      <div class="lo-levels" role="group" aria-label="Loadout level">
+        <button type="button" class="btn lo-level" data-lo-level="40" aria-pressed="true">40–43</button>
+        <button type="button" class="btn lo-level" data-lo-level="44" aria-pressed="false">44–47</button>
+        <button type="button" class="btn lo-level" data-lo-level="48" aria-pressed="false">48–51</button>
+        <button type="button" class="btn lo-level" data-lo-level="52" aria-pressed="false">52–55</button>
+        <button type="button" class="btn lo-level" data-lo-level="56" aria-pressed="false">56–59</button>
+        <button type="button" class="btn lo-level" data-lo-level="60" aria-pressed="false">60</button>
+      </div>
+      <p><span class="tag tag-strat">STRATEGY</span> <strong>Before pulling:</strong> cast both Pacts (Eldritch Quickening and Deathly Enduring), Arch Unliving Shield and your pet's Fury of Death by temporarily replacing the spell in slot 10, then put that spell back. Both Pacts last 35 minutes on the wiki. With both up, watch your Health when using a mana spell from the Lich line.</p>
+      <h3>Solo DoT grind</h3>
+      <p><span class="tag tag-strat">STRATEGY</span> My suggestion, adapted from <a href="https://www.reddit.com/r/MonstersAndMemories/comments/1ywxdzm/" target="_blank" rel="noopener">Reddit: solo Necromancer 1–60 (Jinki, Dec 2026)</a> and <a href="https://forum.monstersandmemories.com/d/313-loadout-for-solo-adventuring" target="_blank" rel="noopener">forum post "Loadout for Solo adventuring"</a>. Jinki (solo to 60) keeps all three DoT lines, root, a pet heal and a mana spell on the bar. I use slots 9–10 for Leech Lifeforce, which Pact of Eldritch Quickening speeds up, and Invisibility for moving between camps.</p>
+      <div class="lo-panel" data-lo-panel="40">
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 40–43</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Spiraling Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Bones II</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Vile Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Shed Bones</td><td>Mana</td></tr>
+          <tr><td>9</td><td>Leech Lifeforce III</td><td>Self heal DoT</td></tr>
+          <tr><td>10</td><td>Invisibility</td><td>Travel / flex</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Lifestone swap: Summon Greater Lifestone. Pet haste: Fury of Death.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="44" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 44–47</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Rippling Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Bones II</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Vile Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td><strong>Shed Flesh</strong></td><td>Mana</td></tr>
+          <tr><td>9</td><td>Leech Lifeforce III</td><td>Self heal DoT</td></tr>
+          <tr><td>10</td><td>Invisibility</td><td>Travel / flex</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Lifestone swap: Summon Greater Lifestone. Pet haste: Fury of Death.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="48" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 48–51</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Rippling Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td><strong>Rot Bones III</strong></td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td><strong>Viscious Deluge</strong></td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Shed Flesh</td><td>Mana</td></tr>
+          <tr><td>9</td><td><strong>Leech Lifeforce IV</strong></td><td>Self heal DoT</td></tr>
+          <tr><td>10</td><td>Invisibility</td><td>Travel / flex</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Lifestone swap: Summon Greater Lifestone. Pet haste: Fury of Death.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="52" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 52–55</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Writhing Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Bones III</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Viscious Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td><strong>Reconstruct the Dead II</strong></td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Shed Flesh</td><td>Mana</td></tr>
+          <tr><td>9</td><td>Leech Lifeforce IV</td><td>Self heal DoT</td></tr>
+          <tr><td>10</td><td>Invisibility</td><td>Travel / flex</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Lifestone swap: Summon Greater Lifestone. Pet haste: Greater Fury of Death.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="56" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 56–59</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Writhing Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td><strong>Rot Soul</strong></td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td><strong>Lethal Deluge</strong></td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead II</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td><strong>Lich</strong></td><td>Mana</td></tr>
+          <tr><td>9</td><td>Leech Lifeforce IV</td><td>Self heal DoT</td></tr>
+          <tr><td>10</td><td>Invisibility</td><td>Travel / flex</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Lifestone swap: Summon Exceptional Lifestone. Pet haste: Greater Fury of Death.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="60" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 60</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Seething Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Soul</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Lethal Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead II</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td><strong>Arch Lich</strong></td><td>Mana</td></tr>
+          <tr><td>9</td><td><strong>Leech Lifeforce V</strong></td><td>Self heal DoT</td></tr>
+          <tr><td>10</td><td>Invisibility</td><td>Travel / flex</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Lifestone swap: Summon Exceptional Lifestone. Pet haste: Greater Fury of Death.</p>
+      </div>
+      <p><span class="tag tag-strat">STRATEGY</span> Create a Lifestone during buffing and keep it on your hotbar. If you want to resummon one mid-session, swap slot 10 to the Lifestone spell. On short fights, use fewer DoTs to save mana.</p>
+      <h3>Tough named / hard pull</h3>
+      <p><span class="tag tag-strat">STRATEGY</span> My suggestion based on <a href="https://www.reddit.com/r/MonstersAndMemories/comments/1ywxdzm/" target="_blank" rel="noopener">Reddit: solo Necromancer 1–60 (Jinki, Dec 2026)</a> (Steal Strength, especially on named mobs) and the level 55 Necromancer bar in <a href="https://forum.monstersandmemories.com/d/2844-pact-maxhp-debuff-is-riciduliously-bad-design/21" target="_blank" rel="noopener">forum PvP discussion, post #21</a> (Strength/resist debuff, DoTs, root and pet heal).</p>
+      <div class="lo-panel" data-lo-panel="40">
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 40–43</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Spiraling Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Bones II</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Vile Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Greater Steal Strength</td><td>Debuff Strength</td></tr>
+          <tr><td>9</td><td>Spirit Fracture</td><td>Debuff</td></tr>
+          <tr><td>10</td><td>Life Drain IV</td><td>Direct heal / damage</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Undead swap: Restrain the Dead II. Long-fight swap: Leech Lifeforce III.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="44" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 44–47</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Rippling Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Bones II</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Vile Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Greater Steal Strength</td><td>Debuff Strength</td></tr>
+          <tr><td>9</td><td>Spirit Fracture</td><td>Debuff</td></tr>
+          <tr><td>10</td><td>Life Drain IV</td><td>Direct heal / damage</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Undead swap: Restrain the Dead III. Long-fight swap: Leech Lifeforce III.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="48" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 48–51</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Rippling Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td><strong>Rot Bones III</strong></td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td><strong>Viscious Deluge</strong></td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td><strong>Superior Steal Strength</strong></td><td>Debuff Strength</td></tr>
+          <tr><td>9</td><td>Spirit Fracture</td><td>Debuff</td></tr>
+          <tr><td>10</td><td><strong>Life Drain V</strong></td><td>Direct heal / damage</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Undead swap: Restrain the Dead III. Long-fight swap: Leech Lifeforce IV.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="52" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 52–55</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Writhing Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Bones III</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Viscious Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td><strong>Reconstruct the Dead II</strong></td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Superior Steal Strength</td><td>Debuff Strength</td></tr>
+          <tr><td>9</td><td>Spirit Fracture</td><td>Debuff</td></tr>
+          <tr><td>10</td><td>Life Drain V</td><td>Direct heal / damage</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Undead swap: Restrain the Dead III. Long-fight swap: Leech Lifeforce IV. From level 54, replace Life Drain V with <strong>Life Drain VI</strong>.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="56" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 56–59</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Writhing Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td><strong>Rot Soul</strong></td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td><strong>Lethal Deluge</strong></td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead II</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Superior Steal Strength</td><td>Debuff Strength</td></tr>
+          <tr><td>9</td><td>Spirit Fracture</td><td>Debuff</td></tr>
+          <tr><td>10</td><td>Life Drain V</td><td>Direct heal / damage</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Undead swap: Restrain the Dead III. Long-fight swap: Leech Lifeforce IV.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="60" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 60</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Seething Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Rot Soul</td><td>Disease DoT</td></tr>
+          <tr><td>5</td><td>Lethal Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>6</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead II</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Superior Steal Strength</td><td>Debuff Strength</td></tr>
+          <tr><td>9</td><td><strong>Spirit Shatter</strong></td><td>Debuff</td></tr>
+          <tr><td>10</td><td><strong>Life Drain VII</strong></td><td>Direct heal / damage</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Undead swap: Restrain the Dead IV. Long-fight swap: Leech Lifeforce V.</p>
+      </div>
+      <p><span class="tag tag-strat">STRATEGY</span> Against undead, swap slot 9 into Restrain the Dead for an add, but keep DoTs off the mezzed mob. Variant: swap slot 9 into Leech Lifeforce if you need healing over a long fight.</p>
+      <h3>Travel / corpse / utility</h3>
+      <p><span class="tag tag-strat">STRATEGY</span> Adapted from the corpse-run list in <a href="https://www.reddit.com/r/MonstersAndMemories/comments/1ywxdzm/" target="_blank" rel="noopener">Reddit: solo Necromancer 1–60 (Jinki, Dec 2026)</a>; the remaining slots are my suggestion. That player keeps a backup spellbook with recovery spells.</p>
+      <div class="lo-panel" data-lo-panel="40">
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 40–43</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Invisibility</td><td>Travel invis</td></tr>
+          <tr><td>4</td><td>Invisibility versus Undead</td><td>Undead invis</td></tr>
+          <tr><td>5</td><td>Gate</td><td>Escape home</td></tr>
+          <tr><td>6</td><td>Locate Corpse</td><td>Find corpse</td></tr>
+          <tr><td>7</td><td>Summon Corpse</td><td>Summon corpse (Coffin)</td></tr>
+          <tr><td>8</td><td>Summon Ghoul II</td><td>Resummon pet</td></tr>
+          <tr><td>9</td><td>Summon Companion</td><td>Recall pet</td></tr>
+          <tr><td>10</td><td>Spiraling Shadows</td><td>Slow a chaser</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="44" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 44–47</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Invisibility</td><td>Travel invis</td></tr>
+          <tr><td>4</td><td>Invisibility versus Undead</td><td>Undead invis</td></tr>
+          <tr><td>5</td><td>Gate</td><td>Escape home</td></tr>
+          <tr><td>6</td><td>Locate Corpse</td><td>Find corpse</td></tr>
+          <tr><td>7</td><td>Summon Corpse</td><td>Summon corpse (Coffin)</td></tr>
+          <tr><td>8</td><td><strong>Summon Zombie III</strong></td><td>Resummon pet</td></tr>
+          <tr><td>9</td><td>Summon Companion</td><td>Recall pet</td></tr>
+          <tr><td>10</td><td><strong>Rippling Shadows</strong></td><td>Slow a chaser</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="48" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 48–51</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Invisibility</td><td>Travel invis</td></tr>
+          <tr><td>4</td><td>Invisibility versus Undead</td><td>Undead invis</td></tr>
+          <tr><td>5</td><td>Gate</td><td>Escape home</td></tr>
+          <tr><td>6</td><td>Locate Corpse</td><td>Find corpse</td></tr>
+          <tr><td>7</td><td>Summon Corpse</td><td>Summon corpse (Coffin)</td></tr>
+          <tr><td>8</td><td><strong>Summon Skeleton IV</strong></td><td>Resummon pet</td></tr>
+          <tr><td>9</td><td>Summon Companion</td><td>Recall pet</td></tr>
+          <tr><td>10</td><td>Rippling Shadows</td><td>Slow a chaser</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="52" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 52–55</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Invisibility</td><td>Travel invis</td></tr>
+          <tr><td>4</td><td>Invisibility versus Undead</td><td>Undead invis</td></tr>
+          <tr><td>5</td><td>Gate</td><td>Escape home</td></tr>
+          <tr><td>6</td><td>Locate Corpse</td><td>Find corpse</td></tr>
+          <tr><td>7</td><td>Summon Corpse</td><td>Summon corpse (Coffin)</td></tr>
+          <tr><td>8</td><td>Summon Skeleton IV</td><td>Resummon pet</td></tr>
+          <tr><td>9</td><td>Summon Companion</td><td>Recall pet</td></tr>
+          <tr><td>10</td><td><strong>Writhing Shadows</strong></td><td>Slow a chaser</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="56" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 56–59</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Invisibility</td><td>Travel invis</td></tr>
+          <tr><td>4</td><td>Invisibility versus Undead</td><td>Undead invis</td></tr>
+          <tr><td>5</td><td>Gate</td><td>Escape home</td></tr>
+          <tr><td>6</td><td>Locate Corpse</td><td>Find corpse</td></tr>
+          <tr><td>7</td><td>Summon Corpse</td><td>Summon corpse (Coffin)</td></tr>
+          <tr><td>8</td><td><strong>Summon Ghoul III</strong></td><td>Resummon pet</td></tr>
+          <tr><td>9</td><td>Summon Companion</td><td>Recall pet</td></tr>
+          <tr><td>10</td><td>Writhing Shadows</td><td>Slow a chaser</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="60" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 60</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Invisibility</td><td>Travel invis</td></tr>
+          <tr><td>4</td><td>Invisibility versus Undead</td><td>Undead invis</td></tr>
+          <tr><td>5</td><td>Gate</td><td>Escape home</td></tr>
+          <tr><td>6</td><td>Locate Corpse</td><td>Find corpse</td></tr>
+          <tr><td>7</td><td>Summon Corpse</td><td>Summon corpse (Coffin)</td></tr>
+          <tr><td>8</td><td><strong>Summon Zombie IV</strong></td><td>Resummon pet</td></tr>
+          <tr><td>9</td><td>Summon Companion</td><td>Recall pet</td></tr>
+          <tr><td>10</td><td><strong>Seething Shadows</strong></td><td>Slow a chaser</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><span class="tag tag-strat">STRATEGY</span> If you died, your two cantrips are what you should still have. Equip a backup spellbook to memorize the rest. Keep one in the bank with these corpse-run spells. Switch back to Solo DoT grind before pulling.</p>
+      <h3>Group support (optional)</h3>
+      <p><span class="tag tag-strat">STRATEGY</span> My suggestion based on <a href="https://storiesofmnm.com/wiki/guide/necromancer-class-guide/" target="_blank" rel="noopener">Stories of M&M Necromancer guide</a> and <a href="https://forum.monstersandmemories.com/d/2244-struggling-to-understand-necromancer-after-rework" target="_blank" rel="noopener">forum Necromancer discussion after rework</a>. A level 50 Necromancer there found that groups often kill mobs before several DoTs finish.</p>
+      <div class="lo-panel" data-lo-panel="40">
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 40–43</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Spiraling Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Vile Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>5</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>6</td><td>Restrain the Dead II</td><td>Undead mez</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Life Drain IV</td><td>Direct heal / damage</td></tr>
+          <tr><td>9</td><td>Abolish Magic</td><td>Cleanse</td></tr>
+          <tr><td>10</td><td>Covenant of Darkness</td><td>Allied heal</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="44" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 44–47</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Rippling Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Vile Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>5</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>6</td><td><strong>Restrain the Dead III</strong></td><td>Undead mez</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Life Drain IV</td><td>Direct heal / damage</td></tr>
+          <tr><td>9</td><td>Abolish Magic</td><td>Cleanse</td></tr>
+          <tr><td>10</td><td>Covenant of Darkness</td><td>Allied heal</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="48" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 48–51</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Rippling Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td><strong>Viscious Deluge</strong></td><td>Poison DoT</td></tr>
+          <tr><td>5</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>6</td><td>Restrain the Dead III</td><td>Undead mez</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td><strong>Life Drain V</strong></td><td>Direct heal / damage</td></tr>
+          <tr><td>9</td><td>Abolish Magic</td><td>Cleanse</td></tr>
+          <tr><td>10</td><td>Covenant of Darkness</td><td>Allied heal</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="lo-panel" data-lo-panel="52" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 52–55</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Writhing Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Viscious Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>5</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>6</td><td>Restrain the Dead III</td><td>Undead mez</td></tr>
+          <tr><td>7</td><td><strong>Reconstruct the Dead II</strong></td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Life Drain V</td><td>Direct heal / damage</td></tr>
+          <tr><td>9</td><td>Abolish Magic</td><td>Cleanse</td></tr>
+          <tr><td>10</td><td>Covenant of Darkness</td><td>Allied heal</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Mana swap: Mental Surge in place of slot 10.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="56" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 56–59</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td>Writhing Shadows</td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td><strong>Lethal Deluge</strong></td><td>Poison DoT</td></tr>
+          <tr><td>5</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>6</td><td>Restrain the Dead III</td><td>Undead mez</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead II</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td>Life Drain V</td><td>Direct heal / damage</td></tr>
+          <tr><td>9</td><td>Abolish Magic</td><td>Cleanse</td></tr>
+          <tr><td>10</td><td>Covenant of Darkness</td><td>Allied heal</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Mana swap: Mental Surge in place of slot 10.</p>
+      </div>
+      <div class="lo-panel" data-lo-panel="60" hidden>
+      <table class="lo-table">
+        <thead><tr><th>Slot</th><th>Spell · level 60</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr class="lo-cantrip"><td>1</td><td>Unholy Bulwark</td><td>Cantrip</td></tr>
+          <tr class="lo-cantrip"><td>2</td><td>Feign Death</td><td>Cantrip</td></tr>
+          <tr><td>3</td><td><strong>Seething Shadows</strong></td><td>Snare DoT</td></tr>
+          <tr><td>4</td><td>Lethal Deluge</td><td>Poison DoT</td></tr>
+          <tr><td>5</td><td>Grasp of the Dead</td><td>Root</td></tr>
+          <tr><td>6</td><td><strong>Restrain the Dead IV</strong></td><td>Undead mez</td></tr>
+          <tr><td>7</td><td>Reconstruct the Dead II</td><td>Pet heal</td></tr>
+          <tr><td>8</td><td><strong>Life Drain VII</strong></td><td>Direct heal / damage</td></tr>
+          <tr><td>9</td><td>Abolish Magic</td><td>Cleanse</td></tr>
+          <tr><td>10</td><td><strong>Covenant of Shadow</strong></td><td>Allied heal</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Mana swap: Mental Surge in place of slot 10.</p>
+      </div>
+      <p><span class="tag tag-strat">STRATEGY</span> Put DoTs only on the kill target so you don't break mez. Covenant transfers your own Health, so use it sparingly with two Pacts up. At 52+, swap slot 10 to Mental Surge if an ally needs mana.</p>
+      <details class="lo-sub">
+        <summary>Scribed spells checklist</summary>
+        <p class="muted">Tick each spell once you have scribed it. Even if a spell is listed, only slot it after you own it.</p>
+        <h4>Earlier spells (before 40)</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-locate-corpse"><label for="scribe-locate-corpse">Locate Corpse</label></li>
+          <li><input type="checkbox" id="scribe-gate"><label for="scribe-gate">Gate</label></li>
+          <li><input type="checkbox" id="scribe-invisibility-versus-undead"><label for="scribe-invisibility-versus-undead">Invisibility versus Undead</label></li>
+          <li><input type="checkbox" id="scribe-feign-death"><label for="scribe-feign-death">Feign Death</label></li>
+          <li><input type="checkbox" id="scribe-invisibility"><label for="scribe-invisibility">Invisibility</label></li>
+          <li><input type="checkbox" id="scribe-pact-of-deathly-enduring"><label for="scribe-pact-of-deathly-enduring">Pact of Deathly Enduring</label></li>
+          <li><input type="checkbox" id="scribe-summon-companion"><label for="scribe-summon-companion">Summon Companion</label></li>
+          <li><input type="checkbox" id="scribe-grasp-of-the-dead"><label for="scribe-grasp-of-the-dead">Grasp of the Dead</label></li>
+          <li><input type="checkbox" id="scribe-summon-corpse"><label for="scribe-summon-corpse">Summon Corpse</label></li>
+          <li><input type="checkbox" id="scribe-unholy-bulwark"><label for="scribe-unholy-bulwark">Unholy Bulwark</label></li>
+          <li><input type="checkbox" id="scribe-restrain-the-dead-ii"><label for="scribe-restrain-the-dead-ii">Restrain the Dead II</label></li>
+          <li><input type="checkbox" id="scribe-abolish-magic"><label for="scribe-abolish-magic">Abolish Magic</label></li>
+          <li><input type="checkbox" id="scribe-greater-steal-strength"><label for="scribe-greater-steal-strength">Greater Steal Strength</label></li>
+          <li><input type="checkbox" id="scribe-shed-bones"><label for="scribe-shed-bones">Shed Bones</label></li>
+          <li><input type="checkbox" id="scribe-fury-of-death"><label for="scribe-fury-of-death">Fury of Death</label></li>
+          <li><input type="checkbox" id="scribe-leech-lifeforce-iii"><label for="scribe-leech-lifeforce-iii">Leech Lifeforce III</label></li>
+          <li><input type="checkbox" id="scribe-life-drain-iv"><label for="scribe-life-drain-iv">Life Drain IV</label></li>
+          <li><input type="checkbox" id="scribe-pact-of-eldritch-quickening"><label for="scribe-pact-of-eldritch-quickening">Pact of Eldritch Quickening</label></li>
+          <li><input type="checkbox" id="scribe-spiraling-shadows"><label for="scribe-spiraling-shadows">Spiraling Shadows</label></li>
+        </ul>
+        <h4>Level 40</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-arch-unliving-shield"><label for="scribe-arch-unliving-shield">Arch Unliving Shield</label></li>
+          <li><input type="checkbox" id="scribe-covenant-of-darkness"><label for="scribe-covenant-of-darkness">Covenant of Darkness</label></li>
+          <li><input type="checkbox" id="scribe-reconstruct-the-dead"><label for="scribe-reconstruct-the-dead">Reconstruct the Dead</label></li>
+          <li><input type="checkbox" id="scribe-rot-bones-ii"><label for="scribe-rot-bones-ii">Rot Bones II</label></li>
+          <li><input type="checkbox" id="scribe-spirit-fracture"><label for="scribe-spirit-fracture">Spirit Fracture</label></li>
+          <li><input type="checkbox" id="scribe-summon-ghoul-ii"><label for="scribe-summon-ghoul-ii">Summon Ghoul II</label></li>
+          <li><input type="checkbox" id="scribe-summon-greater-lifestone"><label for="scribe-summon-greater-lifestone">Summon Greater Lifestone</label></li>
+          <li><input type="checkbox" id="scribe-vile-deluge"><label for="scribe-vile-deluge">Vile Deluge</label></li>
+        </ul>
+        <h4>Level 44</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-restrain-the-dead-iii"><label for="scribe-restrain-the-dead-iii">Restrain the Dead III</label></li>
+          <li><input type="checkbox" id="scribe-rippling-shadows"><label for="scribe-rippling-shadows">Rippling Shadows</label></li>
+          <li><input type="checkbox" id="scribe-shed-flesh"><label for="scribe-shed-flesh">Shed Flesh</label></li>
+          <li><input type="checkbox" id="scribe-summon-zombie-iii"><label for="scribe-summon-zombie-iii">Summon Zombie III</label></li>
+        </ul>
+        <h4>Level 48</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-leech-lifeforce-iv"><label for="scribe-leech-lifeforce-iv">Leech Lifeforce IV</label></li>
+          <li><input type="checkbox" id="scribe-life-drain-v"><label for="scribe-life-drain-v">Life Drain V</label></li>
+          <li><input type="checkbox" id="scribe-rot-bones-iii"><label for="scribe-rot-bones-iii">Rot Bones III</label></li>
+          <li><input type="checkbox" id="scribe-summon-skeleton-iv"><label for="scribe-summon-skeleton-iv">Summon Skeleton IV</label></li>
+          <li><input type="checkbox" id="scribe-superior-steal-strength"><label for="scribe-superior-steal-strength">Superior Steal Strength</label></li>
+          <li><input type="checkbox" id="scribe-viscious-deluge"><label for="scribe-viscious-deluge">Viscious Deluge</label></li>
+        </ul>
+        <h4>Level 52</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-greater-fury-of-death"><label for="scribe-greater-fury-of-death">Greater Fury of Death</label></li>
+          <li><input type="checkbox" id="scribe-mental-surge"><label for="scribe-mental-surge">Mental Surge</label></li>
+          <li><input type="checkbox" id="scribe-reconstruct-the-dead-ii"><label for="scribe-reconstruct-the-dead-ii">Reconstruct the Dead II</label></li>
+          <li><input type="checkbox" id="scribe-writhing-shadows"><label for="scribe-writhing-shadows">Writhing Shadows</label></li>
+        </ul>
+        <h4>Level 54</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-life-drain-vi"><label for="scribe-life-drain-vi">Life Drain VI</label></li>
+        </ul>
+        <h4>Level 56</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-lethal-deluge"><label for="scribe-lethal-deluge">Lethal Deluge</label></li>
+          <li><input type="checkbox" id="scribe-lich"><label for="scribe-lich">Lich</label></li>
+          <li><input type="checkbox" id="scribe-rot-soul"><label for="scribe-rot-soul">Rot Soul</label></li>
+          <li><input type="checkbox" id="scribe-summon-exceptional-lifestone"><label for="scribe-summon-exceptional-lifestone">Summon Exceptional Lifestone</label></li>
+          <li><input type="checkbox" id="scribe-summon-ghoul-iii"><label for="scribe-summon-ghoul-iii">Summon Ghoul III</label></li>
+        </ul>
+        <h4>Level 60</h4>
+        <ul class="checklist lo-checks">
+          <li><input type="checkbox" id="scribe-arch-lich"><label for="scribe-arch-lich">Arch Lich</label></li>
+          <li><input type="checkbox" id="scribe-covenant-of-shadow"><label for="scribe-covenant-of-shadow">Covenant of Shadow</label></li>
+          <li><input type="checkbox" id="scribe-leech-lifeforce-v"><label for="scribe-leech-lifeforce-v">Leech Lifeforce V</label></li>
+          <li><input type="checkbox" id="scribe-life-drain-vii"><label for="scribe-life-drain-vii">Life Drain VII</label></li>
+          <li><input type="checkbox" id="scribe-restrain-the-dead-iv"><label for="scribe-restrain-the-dead-iv">Restrain the Dead IV</label></li>
+          <li><input type="checkbox" id="scribe-seething-shadows"><label for="scribe-seething-shadows">Seething Shadows</label></li>
+          <li><input type="checkbox" id="scribe-spirit-shatter"><label for="scribe-spirit-shatter">Spirit Shatter</label></li>
+          <li><input type="checkbox" id="scribe-summon-zombie-iv"><label for="scribe-summon-zombie-iv">Summon Zombie IV</label></li>
+        </ul>
+      </details>
+      <p class="muted">Also consulted: the description, chapters, comments and published transcript of <a href="https://www.youtube.com/watch?v=i1sW_OCqPEU" target="_blank" rel="noopener">Classic XP video (level 42+ Necromancer)</a>. In that transcript, the level 42 creator says they cantrip Feign Death and uses the Shadows snare regularly when soloing.</p>
+      <div class="sec-footer">
+        <span class="muted">Sources: <a href="https://monstersandmemories.miraheze.org/wiki/Necromancer" target="_blank" rel="noopener">Miraheze Necromancer</a> · <a href="https://account2.monstersandmemories.com/community/faqs/59" target="_blank" rel="noopener">Official cantrip FAQ</a> · <a href="https://www.reddit.com/r/MonstersAndMemories/comments/1ywxdzm/" target="_blank" rel="noopener">Reddit: solo Necromancer 1–60 (Jinki, Dec 2026)</a> · <a href="https://forum.monstersandmemories.com/d/313-loadout-for-solo-adventuring" target="_blank" rel="noopener">forum post "Loadout for Solo adventuring"</a> · <a href="https://forum.monstersandmemories.com/d/2844-pact-maxhp-debuff-is-riciduliously-bad-design/21" target="_blank" rel="noopener">forum PvP discussion, post #21</a> · <a href="https://forum.monstersandmemories.com/d/3798-cantrips-not-very-usable" target="_blank" rel="noopener">forum cantrip discussion (Dec 2026)</a> · <a href="https://forum.monstersandmemories.com/d/2244-struggling-to-understand-necromancer-after-rework" target="_blank" rel="noopener">forum Necromancer discussion after rework</a> · <a href="https://storiesofmnm.com/wiki/guide/necromancer-class-guide/" target="_blank" rel="noopener">Stories of M&M Necromancer guide</a></span>
+        <button class="btn btn-reset" data-reset="loadouts" type="button">Reset section</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- 3. LEVELING ZONES 40-60 -->
   <details class="section" id="sec-zones" data-section="zones" open>
     <summary>
-      <span class="sec-title">2. Leveling Zones 40–60 &amp; Town Trips</span>
+      <span class="sec-title">3. Leveling Zones 40–60 &amp; Town Trips</span>
       <span class="sec-prog" data-prog="zones">0 / 0</span>
     </summary>
     <div class="sec-body">
@@ -496,7 +1071,7 @@
   <!-- 3. GEAR UPGRADES BY ZONE -->
   <details class="section" id="sec-gear" data-section="gear" open>
     <summary>
-      <span class="sec-title">3. Gear Upgrades by Zone (40+ · Non-Raid)</span>
+      <span class="sec-title">4. Gear Upgrades by Zone (40+ · Non-Raid)</span>
       <span class="sec-prog" data-prog="gear">0 / 0</span>
     </summary>
     <div class="sec-body">
@@ -582,7 +1157,7 @@
   <!-- 4. TRADESKILLS -->
   <details class="section" id="sec-trades" data-section="trades" open>
     <summary>
-      <span class="sec-title">4. Tradeskills (Mining · Tailoring · Leatherworking)</span>
+      <span class="sec-title">5. Tradeskills (Mining · Tailoring · Leatherworking)</span>
       <span class="sec-prog" data-prog="trades">0 / 0</span>
     </summary>
     <div class="sec-body">
@@ -626,7 +1201,7 @@
   <!-- 5. PASSIVE MONEY MAKING -->
   <details class="section" id="sec-money" data-section="money" open>
     <summary>
-      <span class="sec-title">5. Money Making (Passive · No Trade Chat)</span>
+      <span class="sec-title">6. Money Making (Passive · No Trade Chat)</span>
     </summary>
     <div class="sec-body">
       <ul>
@@ -643,7 +1218,7 @@
   <!-- 6. SHOPPING LISTS -->
   <details class="section" id="sec-shop" data-section="shop" open>
     <summary>
-      <span class="sec-title">6. Shopping Lists (Checkable)</span>
+      <span class="sec-title">7. Shopping Lists (Checkable)</span>
       <span class="sec-prog" data-prog="shop">0 / 0</span>
     </summary>
     <div class="sec-body">
@@ -682,7 +1257,7 @@
   <!-- 7. OPTIONAL: MOUNT -->
   <details class="section" id="sec-mount" data-section="mount">
     <summary>
-      <span class="sec-title">7. Optional: Mount</span>
+      <span class="sec-title">8. Optional: Mount</span>
       <span class="sec-prog" data-prog="mount">0 / 0</span>
     </summary>
     <div class="sec-body">
@@ -739,10 +1314,11 @@
   <!-- 8. CHANGELOG -->
   <details class="section" id="sec-log" data-section="log">
     <summary>
-      <span class="sec-title">8. Changelog</span>
+      <span class="sec-title">9. Changelog</span>
     </summary>
     <div class="sec-body">
       <ul>
+        <li><strong>2027-01-01 (7:58 AM ET):</strong> Added Spell Loadouts next to Quick Ref: solo DoT grind, tough named/hard pull, travel/corpse/utility and optional group support, with level brackets from 40 to 60 and a scribed-spells checklist. Every loadout keeps Unholy Bulwark and Feign Death cantripped. Existing checkbox storage is unchanged.</li>
         <li><strong>2027-01-01 (7:32 AM ET):</strong> Moved all mount content, including the mount shopping list, mount loot, rules, town-trip purchases and feed restocks, into a collapsed "Optional: Mount" section above the changelog. Kept Leatherworking skill-up steps with notes that saddlebags are mount-only. Moved checkbox items keep their existing saved checks.</li>
         <li><strong>2027-01-01 (7:07 AM ET):</strong> Updated gear recommendations to the new planner <a href="https://monstersandmemories.wiki/character-planner?b=utACmaBW" target="_blank" rel="noopener">utACmaBW</a>, showing a level 40 Gnome Necromancer. Added Top Picks to Quick Ref and upgrades for Chest, Shoulders, Waist, Hands, Feet and Range. Removed the crafted face veil (you now wear Drakescale Conjurer's Veil), Withermaker, Vengeful Merchant's Charm and Dhurazzim's Silk Cap, which no longer improve your gear. Raid drops remain excluded; existing checkbox storage is unchanged.</li>
         <li><strong>2027-01-01:</strong> Wiped old M&amp;M Quick Codex pages (archived to Git branch <code>backup-2027-01-01-old-codex</code>) and published this new interactive Level 40+ Gnome Necromancer quick-reference site for narrow side-monitor use. Added live planner gear review (<code>EEdOnbp7</code>), town-trip leveling brackets 40–60 with <code>mnmatlas.com</code> links, non-raid zone upgrades, self-sufficient Mining/Tailoring/Leatherworking paths, passive money tips, and checkable shopping lists with <code>localStorage</code> persistence. Corrected Workhorse Saddle source (lvl 51 named drop Yvette Gardener in Fallen Pass, not a vendor).</li>
@@ -851,6 +1427,26 @@
 
   updateProgress();
 })();
+</script>
+<script>
+  (function () {
+    const key = "mnm_necro_loadout_level_v1";
+    const buttons = Array.from(document.querySelectorAll("[data-lo-level]"));
+    const panels = Array.from(document.querySelectorAll("[data-lo-panel]"));
+    function show(level) {
+      buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.loLevel === level)));
+      panels.forEach(p => { p.hidden = p.dataset.loPanel !== level; });
+    }
+    try {
+      const savedLevel = localStorage.getItem(key);
+      if (buttons.some(b => b.dataset.loLevel === savedLevel)) show(savedLevel);
+    } catch (e) {}
+    buttons.forEach(b => b.addEventListener("click", () => {
+      show(b.dataset.loLevel);
+      try { localStorage.setItem(key, b.dataset.loLevel); } catch (e) {}
+    }));
+  })();
+
 </script>
 </body>
 </html>
